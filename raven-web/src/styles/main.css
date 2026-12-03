@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+/* Design tokens. Ubah warna dan font agency di sini saja. */
+@theme {
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+
+  --color-paper: #faf8f5;
+  --color-ink: #0a0a0f;
+  --color-muted: #55555e;
+  --color-line: #e5e1d9;
+  --color-soft: #f2efe9;
+  --color-brand: #0a2fd0;
+  --color-brand-dark: #0824a8;
+  --color-sky: #8fa3ff;         /* aksen di latar gelap */
+  --color-navy: #07124a;        /* latar gelap */
+}
+
+@layer base {
+  html { background: var(--color-paper); }
+  body { @apply bg-paper font-sans text-base text-ink antialiased; }
+  ::selection { background: var(--color-brand); color: white; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8; }
+  .section { @apply py-20 sm:py-28; }
+  /* Judul: Plus Jakarta Sans ExtraBold, rapat. Kata beraksen: <span class="text-brand"> */
+  .display { @apply font-extrabold leading-[1.04] tracking-[-0.035em]; }
+  .wide { @apply font-semibold uppercase tracking-[0.28em]; }
+  .lead { @apply text-lg leading-relaxed text-muted; }
+}
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+.page-enter-active, .page-leave-active { transition: opacity .25s ease; }
+.page-enter-from, .page-leave-to { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
