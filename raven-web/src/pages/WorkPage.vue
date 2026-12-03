@@ -2,6 +2,9 @@
 import PageHero from '../components/ui/PageHero.vue'
 import CtaBand from '../components/sections/shared/CtaBand.vue'
 import { projects } from '../data/projects'
+import { team } from '../data/team'
+
+const photo = (name) => team.find((m) => m.name === name)?.photo
 </script>
 
 <template>
@@ -20,6 +23,12 @@ import { projects } from '../data/projects'
         <h2 class="display mt-3 text-[clamp(2rem,4vw,3rem)] transition-colors group-hover:text-brand">{{ p.name }}</h2>
         <p class="mt-3 max-w-2xl leading-relaxed text-muted">{{ $t(p.summary) }}</p>
         <p v-if="p.result" class="mt-3 text-sm font-semibold">{{ $t(p.result) }}</p>
+        <ul class="mt-6 grid max-w-3xl gap-x-8 gap-y-3 border-t border-line pt-5 sm:grid-cols-2">
+          <li v-for="c in p.contributions" :key="c.member" class="flex items-center gap-3">
+            <img :src="photo(c.member)" :alt="c.member" loading="lazy" class="h-9 w-9 shrink-0 rounded-full bg-soft object-cover object-top" />
+            <p class="text-sm leading-snug"><span class="font-bold">{{ c.member }}</span><span class="text-muted"> · {{ $t(c.short) }}</span></p>
+          </li>
+        </ul>
         <p class="mt-5 text-sm font-semibold text-brand">{{ $t('Lihat detail', 'View details') }} <span aria-hidden="true">→</span></p>
       </RouterLink>
     </div>
