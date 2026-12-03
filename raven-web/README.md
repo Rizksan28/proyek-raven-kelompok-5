@@ -56,6 +56,7 @@ raven-web/
 | Yang dicari | Buka |
 |---|---|
 | Teks / konten | `src/data/*.js` |
+| Pembagian peran anggota per proyek ("Siapa mengerjakan apa") | `src/data/projects.js` (array `contributions`) |
 | Role, specialties, LinkedIn, dan link portfolio anggota | `src/data/team.js` (array `links`) |
 | Terjemahan teks (ID/EN) | Di data: `L('indonesia', 'english')`. Di template: `$t('indonesia', 'english')` |
 | Screenshot proyek | `src/assets/images/work/<slug>/` |

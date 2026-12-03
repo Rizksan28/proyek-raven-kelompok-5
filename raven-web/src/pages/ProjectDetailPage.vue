@@ -7,6 +7,7 @@ import BaseButton from '../components/ui/BaseButton.vue'
 import CtaBand from '../components/sections/shared/CtaBand.vue'
 import { projects, findProject } from '../data/projects'
 import { t, L } from '../composables/useLang'
+import { team } from '../data/team'
 
 const route = useRoute()
 // Slug dikunci saat halaman dibuat, supaya isi tidak berganti di tengah transisi keluar.
@@ -20,6 +21,7 @@ const facts = [
   ['Status', project.status],
   [L('Tim', 'Team'), project.team],
 ]
+const crew = project.contributions.map((c) => ({ ...c, ...team.find((m) => m.name === c.member) }))
 watchEffect(() => { document.title = `${project.name} | Raven` })
 </script>
 
@@ -70,6 +72,23 @@ watchEffect(() => { document.title = `${project.name} | Raven` })
         <p class="mt-3 leading-relaxed text-muted">{{ $t(f.text) }}</p>
       </div>
     </div>
+  </section>
+
+  <section class="container-page section">
+    <Eyebrow v-reveal>{{ $t('Tim dan peran', 'Team and roles') }}</Eyebrow>
+    <h2 v-reveal class="display mt-6 max-w-3xl text-[clamp(1.75rem,3.5vw,2.75rem)]">{{ $t('Siapa mengerjakan apa', 'Who did what') }}</h2>
+    <ul class="mt-10 grid gap-5 sm:grid-cols-2" :class="crew.length > 3 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'">
+      <li v-for="(m, i) in crew" :key="m.member" v-reveal="{ delay: i * 80 }" class="rounded-2xl border border-line bg-white/60 p-6">
+        <div class="flex items-center gap-4">
+          <img :src="m.photo" :alt="m.member" loading="lazy" class="h-14 w-14 shrink-0 rounded-full bg-soft object-cover object-top" />
+          <div>
+            <h3 class="text-lg font-extrabold tracking-tight">{{ m.member }}</h3>
+            <p class="wide text-[10px] text-brand">{{ m.position }} · {{ m.role }}</p>
+          </div>
+        </div>
+        <p class="mt-5 text-sm leading-relaxed text-muted">{{ $t(m.text) }}</p>
+      </li>
+    </ul>
   </section>
 
   <section class="container-page section">

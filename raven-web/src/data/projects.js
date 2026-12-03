@@ -46,6 +46,11 @@ export const projects = [
       { title: 'EcoPoint', text: L('Poin dan reward untuk pengembalian obat yang bertanggung jawab.', 'Points and rewards for returning medicine responsibly.') },
       { title: L('Smart Collect dan Traceability', 'Smart Collect and Traceability'), text: L('Setiap pengembalian dicatat, pickup dikoordinasikan, dan obat ditelusuri sampai pemusnahan.', 'Every return is logged, pickups are coordinated, and the medicine is traced through to destruction.') },
     ],
+    contributions: [
+      { member: 'Rizky', text: L('Memimpin analisis masalah, pemetaan stakeholder (konsumen, apotek, industri farmasi, pengelola limbah), dan penyusunan Business Model Canvas yang dinilai juri.', 'Led the problem analysis, stakeholder mapping (consumers, pharmacies, pharmaceutical industry, waste handlers), and the Business Model Canvas the judges scored.') },
+      { member: 'Evan', text: L('Menyusun rencana kerja dan alur Smart Collect serta Traceability, dari pencatatan pengembalian sampai pemusnahan.', 'Planned the work and shaped the Smart Collect and Traceability flow, from logging a return through to destruction.') },
+      { member: 'Vassell', text: L('Merancang UI/UX prototype (Scan, Point, EcoPoint) dan men-deploy prototype web ke cloud.', 'Designed the prototype UI/UX (Scan, Point, EcoPoint) and deployed the web prototype to the cloud.') },
+    ],
     stack: [],
     layout: 'phones',
     screens: [
@@ -81,6 +86,11 @@ export const projects = [
       { title: L('Cek tautan dan QR', 'Link and QR check'), text: L('Memeriksa alamat web serta checksum QRIS.', 'Checks web addresses and the QRIS checksum.') },
       { title: L('Skor risiko', 'Risk score'), text: L('Hasil berupa tingkat aman, waspada, atau bahaya disertai alasannya.', 'Results come as safe, caution, or danger, with the reasons.') },
       { title: L('Riwayat dan edukasi', 'History and education'), text: L('Riwayat pemeriksaan tersimpan di perangkat, ditambah panduan modus penipuan.', 'Check history is stored on the device, along with a guide to common scam tactics.') },
+    ],
+    contributions: [
+      { member: 'Rizky', text: L('Menyusun business proposal: analisis masalah penipuan digital, target pengguna, dan requirement hasil pemeriksaan yang jelas bagi pengguna.', 'Wrote the business proposal: digital scam problem analysis, target users, and requirements for check results users can understand.') },
+      { member: 'Evan', text: L('Mengatur jalannya proyek dan merancang logika pemeriksaan: aturan pola penipuan, pengecekan tautan, dan checksum QRIS.', 'Ran the project and designed the checking logic: scam pattern rules, link checks, and the QRIS checksum.') },
+      { member: 'Vassell', text: L('Merancang UI/UX dan membangun prototype web (dashboard, halaman pemeriksaan, riwayat), lalu men-deploy-nya ke cloud.', 'Designed the UI/UX and built the web prototype (dashboard, check page, history), then deployed it to the cloud.') },
     ],
     stack: ['HTML', 'CSS', 'JavaScript', 'jsQR', 'Tesseract.js'],
     layout: 'phones',
@@ -121,6 +131,12 @@ export const projects = [
       { title: 'Smooth scroll', text: L('Gerak halus dengan Lenis, reveal, dan parallax ringan.', 'Smooth motion with Lenis, reveal animations, and light parallax.') },
       { title: L('Konten terpisah', 'Separated content'), text: L('Teks disimpan di folder data sehingga mudah diperbarui.', 'Copy lives in the data folder, so it is easy to update.') },
       { title: L('Deploy otomatis', 'Automatic deploys'), text: L('Dihosting di Vercel.', 'Hosted on Vercel.') },
+    ],
+    contributions: [
+      { member: 'Rizky', text: L('Menentukan arah agency dan target pasar perusahaan, serta menyusun kebutuhan konten halaman.', 'Set the agency direction and company target market, and defined the content each page needs.') },
+      { member: 'Evan', text: L('Memimpin perencanaan proyek dan merapikan struktur repository serta folder data.', 'Led project planning and organised the repository and data folder structure.') },
+      { member: 'Vassell', text: L('Merancang UI/UX dan identitas visual, lalu men-deploy website ke Vercel.', 'Designed the UI/UX and visual identity, then deployed the website to Vercel.') },
+      { member: 'Raka', text: L('Mengimplementasikan front-end serta menguji tampilan dan fungsi di berbagai perangkat.', 'Implemented the front-end and tested layout and behaviour across devices.') },
     ],
     stack: ['Vue 3', 'Vite', 'Tailwind CSS v4', 'Lenis', 'Vercel'],
     layout: 'wide',
