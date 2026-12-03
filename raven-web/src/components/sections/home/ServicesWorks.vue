@@ -1,7 +1,7 @@
 <script setup>
 // Dua blok terpisah, masing-masing selebar penuh: daftar layanan, lalu karya terpilih.
 import { services } from '../../../data/services'
-import ProjectsRing from './ProjectsRing.vue'
+import ProjectsArc from './ProjectsArc.vue'
 import Eyebrow from '../../ui/Eyebrow.vue'
 import BaseButton from '../../ui/BaseButton.vue'
 </script>
@@ -40,7 +40,7 @@ import BaseButton from '../../ui/BaseButton.vue'
         <div v-reveal><BaseButton to="/work" variant="secondary" arrow>{{ $t('Semua karya', 'All work') }}</BaseButton></div>
       </div>
 
-      <div class="mt-14 sm:mt-20"><ProjectsRing /></div>
+      <div class="mt-14 sm:mt-20"><ProjectsArc /></div>
     </div>
   </section>
 </template>

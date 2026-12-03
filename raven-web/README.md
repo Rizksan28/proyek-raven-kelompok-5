@@ -46,7 +46,7 @@ raven-web/
    │  ├─ layout/              AppNavbar, AppFooter, ScrollProgress
    │  ├─ ui/                  BaseButton, BaseWordmark (logo teks), Eyebrow (label bergaris), PageHero, LangSwitch (tombol ID/EN), SocialLink (link berikon)
    │  └─ sections/
-   │     ├─ home/             bagian khusus Home (Hero, StatsRow, ServicesWorks, ProjectsRing = karusel karya 3D, WhyRaven, TeamTeaser)
+   │     ├─ home/             bagian khusus Home (Hero, StatsRow, ServicesWorks, ProjectsArc = roda karya melingkar (tarik atau geser kiri kanan untuk memutar), WhyRaven, TeamTeaser)
    │     └─ shared/           dipakai banyak halaman (CtaBand, ProcessSteps)
    └─ assets/images/          team, work, home (ilustrasi gedung hero)
 ```
