@@ -26,9 +26,9 @@ import BaseButton from '../../ui/BaseButton.vue'
     <div>
       <Eyebrow v-reveal>Selected works</Eyebrow>
       <div class="mt-6 grid gap-5 sm:grid-cols-2">
-        <RouterLink v-for="(p, i) in projects" :key="p.id" v-reveal="{ delay: i * 100 }" to="/work" class="group block overflow-hidden rounded-2xl bg-soft">
-          <div class="aspect-[4/3] overflow-hidden">
-            <img :src="p.image" :alt="`Tampilan proyek ${p.name}`" loading="lazy" v-parallax="0.06" class="-mt-[7%] h-[114%] w-full object-cover" />
+        <RouterLink v-for="(p, i) in projects" :key="p.slug" v-reveal="{ delay: i * 100 }" :to="`/work/${p.slug}`" class="group block overflow-hidden rounded-2xl bg-soft">
+          <div class="aspect-[16/10] overflow-hidden">
+            <img :src="p.cover" :alt="`Tampilan proyek ${p.name}`" loading="lazy" class="h-full w-full object-cover" />
           </div>
           <div class="p-5">
             <p class="wide text-[10px] text-muted">{{ p.sector }}</p>
@@ -36,7 +36,7 @@ import BaseButton from '../../ui/BaseButton.vue'
             <p class="mt-2 line-clamp-2 text-sm text-muted">{{ p.summary }}</p>
           </div>
         </RouterLink>
-        <RouterLink v-reveal="{ delay: 200 }" to="/contact" class="flex min-h-[200px] flex-col justify-between rounded-2xl bg-brand p-6 text-white transition-colors hover:bg-brand-dark sm:col-span-2">
+        <RouterLink v-reveal="{ delay: 200 }" to="/contact" class="flex min-h-[200px] flex-col justify-between rounded-2xl bg-brand p-6 text-white transition-colors hover:bg-brand-dark ">
           <p class="wide text-[10px] text-sky">Your project</p>
           <p class="display text-3xl">Proyek Anda bisa jadi yang berikutnya <span aria-hidden="true">↗</span></p>
         </RouterLink>

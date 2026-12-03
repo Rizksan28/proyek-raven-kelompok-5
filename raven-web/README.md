@@ -25,18 +25,19 @@ raven-web/
    ├─ App.vue                 kerangka: navbar, isi halaman, footer
    ├─ router/index.js         daftar URL dan halaman
    ├─ styles/main.css         warna dan font (design tokens)
-   X
+   ├─ composables/            useLenis.js (smooth scroll ala lenis.dev), useReveal.js (animasi muncul), useParallax.js (efek geser)
    ├─ data/                   ISI KONTEN: ubah teks di sini, bukan di komponen
    │  ├─ site.js              nama, tagline, email, menu
    │  ├─ team.js              anggota tim, role, dan specialties
    │  ├─ home.js              teks beranda (alasan memilih Raven)
    │  ├─ services.js          layanan, cara kerja, target klien
-   │  ├─ projects.js          karya terpilih
+   │  ├─ projects.js          karya (kartu /work dan isi halaman detail)
    │  └─ achievements.js      penghargaan
    ├─ pages/                  SATU FILE PER HALAMAN
    │  ├─ HomePage.vue         /
    │  ├─ ServicesPage.vue     /services
    │  ├─ WorkPage.vue         /work
+   │  ├─ ProjectDetailPage.vue /work/:slug (detail satu proyek)
    │  ├─ TeamPage.vue         /team (anggota dan specialties)
    │  ├─ AboutPage.vue        /about (tentang Raven sebagai perusahaan)
    │  ├─ AchievementsPage.vue /achievements
@@ -55,7 +56,8 @@ raven-web/
 | Yang dicari | Buka |
 |---|---|
 | Teks / konten | `src/data/*.js` |
-| Role dan specialties anggota | `src/data/team.js` |
+| Role, specialties, dan link portfolio anggota | `src/data/team.js` |
+| Screenshot proyek | `src/assets/images/work/<slug>/` |
 | Tampilan satu halaman | `src/pages/<Nama>Page.vue` |
 | Hero di Home | `src/components/sections/home/HeroSection.vue` |
 | Smooth scroll (Lenis) | `src/composables/useLenis.js` |

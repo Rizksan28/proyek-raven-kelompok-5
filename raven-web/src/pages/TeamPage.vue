@@ -1,4 +1,5 @@
 <script setup>
+import BaseButton from '../components/ui/BaseButton.vue'
 import PageHero from '../components/ui/PageHero.vue'
 import CtaBand from '../components/sections/shared/CtaBand.vue'
 import { team } from '../data/team'
@@ -27,6 +28,7 @@ const tint = ['bg-brand/10', 'bg-soft', 'bg-sky/30', 'bg-brand/15']
         <ul class="mt-3 flex flex-wrap gap-2">
           <li v-for="s in m.specialties" :key="s" class="rounded-full border border-line bg-white/60 px-4 py-2 text-sm font-medium">{{ s }}</li>
         </ul>
+        <div v-if="m.portfolio" class="mt-8"><BaseButton :href="m.portfolio" target="_blank" rel="noopener" variant="secondary" arrow>Lihat portfolio {{ m.name }}</BaseButton></div>
       </div>
     </article>
   </section>

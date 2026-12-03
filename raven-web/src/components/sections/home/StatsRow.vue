@@ -6,7 +6,7 @@ import { projects } from '../../../data/projects'
 const stats = [
   { value: '4', label: 'Spesialis dalam satu tim' },
   { value: String(services.length), label: 'Layanan inti' },
-  { value: String(projects.length), label: 'Konsep produk dirilis' },
+  { value: String(projects.filter((p) => p.type === 'Product concept').length), label: 'Konsep produk dirilis' },
   { value: String(achievements.length), label: 'Penghargaan kompetisi' },
 ]
 </script>

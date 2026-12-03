@@ -12,7 +12,7 @@ onBeforeUnmount(stopLenis)
   <AppNavbar />
   <main>
     <RouterView v-slot="{ Component }">
-      <Transition name="page" mode="out-in"><component :is="Component" /></Transition>
+      <Transition name="page" mode="out-in"><component :is="Component" :key="$route.path" /></Transition>
     </RouterView>
   </main>
   <AppFooter />

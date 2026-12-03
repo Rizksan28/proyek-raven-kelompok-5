@@ -29,6 +29,7 @@ export const team = [
     position: 'COO',
     role: 'Cloud Engineer & UI/UX Designer',
     photo: vassell,
+    portfolio: 'https://vassellenha.vercel.app',
     focus: 'Merancang pengalaman pengguna dan memastikan produk berjalan stabil di cloud.',
     handles: ['Riset dan desain UI/UX', 'Deployment dan infrastruktur cloud', 'Operasional tim'],
   },
