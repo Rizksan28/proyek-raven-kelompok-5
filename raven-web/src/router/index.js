@@ -1,10 +1,12 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { findProject } from '../data/projects'
+import { watch } from 'vue'
 import { scrollTopNow } from '../composables/useLenis'
+import { lang, t, L } from '../composables/useLang'
 
 // Satu baris = satu halaman. Komponen halaman ada di src/pages.
 const routes = [
-  { path: '/', name: 'home', component: () => import('../pages/HomePage.vue'), meta: { title: 'Digital Agency' } },
+  { path: '/', name: 'home', component: () => import('../pages/HomePage.vue'), meta: { title: L('Digital Agency', 'Digital Agency') } },
   { path: '/services', name: 'services', component: () => import('../pages/ServicesPage.vue'), meta: { title: 'Services' } },
   { path: '/work', name: 'work', component: () => import('../pages/WorkPage.vue'), meta: { title: 'Work' } },
   {
@@ -27,9 +29,14 @@ const router = createRouter({
   scrollBehavior: () => ({ top: 0 }),
 })
 
+const setTitle = (route) => {
+  // Halaman detail proyek mengatur judulnya sendiri.
+  if (route.name !== 'project') document.title = `${t(route.meta.title)} | Raven`
+}
 router.afterEach((to) => {
-  document.title = `${to.meta.title} | Raven`
+  setTitle(to)
   scrollTopNow()
 })
+watch(lang, () => setTitle(router.currentRoute.value))
 
 export default router

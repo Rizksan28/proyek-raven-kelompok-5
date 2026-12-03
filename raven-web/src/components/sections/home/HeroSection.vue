@@ -12,14 +12,14 @@ const steps = ['Analysis', 'Design', 'Development', 'Launch']
     <div>
       <Eyebrow v-reveal>{{ site.descriptor }} · {{ site.location }}</Eyebrow>
       <h1 class="display mt-7 text-[clamp(2.75rem,6vw,5.25rem)]">
-        <span v-reveal class="block">We build digital</span>
-        <span v-reveal="{ delay: 100 }" class="block">products for</span>
-        <span v-reveal="{ delay: 200 }" class="block text-brand">companies.</span>
+        <span v-reveal class="block">{{ $t('Kami membangun', 'We build digital') }}</span>
+        <span v-reveal="{ delay: 100 }" class="block">{{ $t('produk digital untuk', 'products for') }}</span>
+        <span v-reveal="{ delay: 200 }" class="block text-brand">{{ $t('perusahaan.', 'companies.') }}</span>
       </h1>
-      <p v-reveal="{ delay: 300 }" class="lead mt-8 max-w-md">{{ site.tagline }}</p>
+      <p v-reveal="{ delay: 300 }" class="lead mt-8 max-w-md">{{ $t(site.tagline) }}</p>
       <div v-reveal="{ delay: 400 }" class="mt-9 flex flex-wrap gap-3">
         <BaseButton to="/contact" arrow>Start a Project</BaseButton>
-        <BaseButton to="/work" variant="secondary">See our work</BaseButton>
+        <BaseButton to="/work" variant="secondary">{{ $t('Lihat karya kami', 'See our work') }}</BaseButton>
       </div>
     </div>
 

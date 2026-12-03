@@ -5,7 +5,7 @@ import { projects } from '../data/projects'
 </script>
 
 <template>
-  <PageHero eyebrow="Work" title="Karya" accent="terpilih" text="Konsep produk yang kami rancang dan prototipe-kan. Klik salah satu untuk melihat detail proyeknya." />
+  <PageHero eyebrow="Work" :title="$t('Karya', 'Selected')" :accent="$t('terpilih', 'work')" :text="$t('Konsep produk yang kami rancang dan buat prototype-nya. Klik salah satu untuk melihat detail proyeknya.', 'Product concepts we designed and prototyped. Click one to see the project details.')" />
 
   <section class="container-page section !pt-14">
     <div class="grid gap-x-8 gap-y-14 border-t border-line pt-12 md:grid-cols-2">
@@ -14,16 +14,16 @@ import { projects } from '../data/projects'
         :to="`/work/${p.slug}`" class="group block" :class="i === 0 ? 'md:col-span-2' : ''"
       >
         <div class="aspect-[16/10] overflow-hidden rounded-2xl bg-soft">
-          <img :src="p.cover" :alt="`Tampilan proyek ${p.name}`" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+          <img :src="p.cover" :alt="`${$t('Tampilan proyek', 'Project preview')} ${p.name}`" loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
         </div>
-        <p class="wide mt-6 text-[11px] text-brand">{{ p.sector }} · {{ p.type }}</p>
+        <p class="wide mt-6 text-[11px] text-brand">{{ $t(p.sector) }} · {{ $t(p.type) }}</p>
         <h2 class="display mt-3 text-[clamp(2rem,4vw,3rem)] transition-colors group-hover:text-brand">{{ p.name }}</h2>
-        <p class="mt-3 max-w-2xl leading-relaxed text-muted">{{ p.summary }}</p>
-        <p v-if="p.result" class="mt-3 text-sm font-semibold">{{ p.result }}</p>
-        <p class="mt-5 text-sm font-semibold text-brand">Lihat detail <span aria-hidden="true">→</span></p>
+        <p class="mt-3 max-w-2xl leading-relaxed text-muted">{{ $t(p.summary) }}</p>
+        <p v-if="p.result" class="mt-3 text-sm font-semibold">{{ $t(p.result) }}</p>
+        <p class="mt-5 text-sm font-semibold text-brand">{{ $t('Lihat detail', 'View details') }} <span aria-hidden="true">→</span></p>
       </RouterLink>
     </div>
   </section>
 
-  <CtaBand line1="Proyek Anda" line2="bisa jadi berikutnya." />
+  <CtaBand :line1="{ id: 'Proyek Anda', en: 'Your project' }" :line2="{ id: 'bisa jadi berikutnya.', en: 'could be next.' }" />
 </template>

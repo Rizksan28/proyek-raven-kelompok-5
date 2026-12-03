@@ -8,10 +8,10 @@ import BaseButton from '../../ui/BaseButton.vue'
   <section class="container-page section">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
-        <Eyebrow v-reveal>The team</Eyebrow>
-        <h2 v-reveal class="display mt-6 text-[clamp(2rem,4vw,3.25rem)]">Empat spesialis, satu tujuan.</h2>
+        <Eyebrow v-reveal>{{ $t('Tim', 'The team') }}</Eyebrow>
+        <h2 v-reveal class="display mt-6 text-[clamp(2rem,4vw,3.25rem)]">{{ $t('Empat spesialis, satu tujuan.', 'Four specialists, one goal.') }}</h2>
       </div>
-      <BaseButton to="/team" variant="secondary" arrow>Meet the team</BaseButton>
+      <BaseButton to="/team" variant="secondary" arrow>{{ $t('Kenalan dengan tim', 'Meet the team') }}</BaseButton>
     </div>
     <ul class="mt-12 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
       <li v-for="(m, i) in team" :key="m.name" v-reveal="{ delay: i * 80 }" class="border-b border-line py-7 sm:pr-6">

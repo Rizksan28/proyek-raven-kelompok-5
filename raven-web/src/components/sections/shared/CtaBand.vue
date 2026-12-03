@@ -2,16 +2,16 @@
 import BaseButton from '../../ui/BaseButton.vue'
 import { site } from '../../../data/site'
 defineProps({
-  line1: { type: String, default: "Let's build" },
-  line2: { type: String, default: 'something great.' },
+  line1: { type: [String, Object], default: () => ({ id: 'Mari bangun', en: "Let's build" }) },
+  line2: { type: [String, Object], default: () => ({ id: 'sesuatu yang hebat.', en: 'something great.' }) },
 })
 </script>
 
 <template>
   <section class="container-page pb-16 sm:pb-24">
     <div class="rounded-[28px] bg-brand px-6 py-16 text-white sm:px-14 sm:py-24">
-      <p v-reveal class="wide flex items-center gap-4 text-[11px] text-sky"><span class="h-px w-8 bg-sky"></span>Punya proyek digital?</p>
-      <h2 v-reveal class="display mt-6 max-w-3xl text-[clamp(2.5rem,6.5vw,5.5rem)]">{{ line1 }} {{ line2 }}</h2>
+      <p v-reveal class="wide flex items-center gap-4 text-[11px] text-sky"><span class="h-px w-8 bg-sky"></span>{{ $t('Punya proyek digital?', 'Have a digital project?') }}</p>
+      <h2 v-reveal class="display mt-6 max-w-3xl text-[clamp(2.5rem,6.5vw,5.5rem)]">{{ $t(line1) }} {{ $t(line2) }}</h2>
       <div v-reveal="{ delay: 120 }" class="mt-10 flex flex-wrap items-center gap-6">
         <BaseButton to="/contact" variant="light" arrow>Start a Project</BaseButton>
         <a :href="`mailto:${site.email}`" class="text-sm text-white/80 underline underline-offset-4 hover:text-white">{{ site.email }}</a>

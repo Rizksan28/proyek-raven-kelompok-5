@@ -8,11 +8,11 @@ import BaseWordmark from '../ui/BaseWordmark.vue'
     <div class="container-page grid gap-10 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
       <div>
         <BaseWordmark light size="text-[40px]" />
-        <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/70">{{ site.tagline }}</p>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed text-white/70">{{ $t(site.tagline) }}</p>
       </div>
       <ul class="space-y-2.5 text-sm">
-        <li v-for="l in navLinks" :key="l.to"><RouterLink :to="l.to" class="text-white/70 hover:text-white">{{ l.label }}</RouterLink></li>
-        <li><RouterLink to="/contact" class="text-white/70 hover:text-white">Contact</RouterLink></li>
+        <li v-for="l in navLinks" :key="l.to"><RouterLink :to="l.to" class="text-white/70 hover:text-white">{{ $t(l.label) }}</RouterLink></li>
+        <li><RouterLink to="/contact" class="text-white/70 hover:text-white">{{ $t('Kontak', 'Contact') }}</RouterLink></li>
       </ul>
       <ul class="space-y-2.5 text-sm text-white/70">
         <li><a :href="`mailto:${site.email}`" class="hover:text-white">{{ site.email }}</a></li>

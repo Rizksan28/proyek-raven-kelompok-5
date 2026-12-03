@@ -108,6 +108,28 @@ Buka `http://localhost:3000`. Kalau gambar tampil kosong atau rusak, jalankan `g
 | `--ivory` / `--muted` | `#f2e9e2` / `#c8b6ad` | Teks utama / teks sekunder |
 | Font | Bebas Neue · Cormorant Garamond · Manrope | Judul · aksen italic · teks isi |
 
+> Token di atas milik situs lama (tema gelap). Situs agency baru memakai tema terang polos dengan satu aksen biru, token-nya ada di `raven-web/src/styles/main.css`.
+
+### 🚀 Arah baru: Raven sebagai agency digital
+
+Berdasarkan revisi dosen, Raven diposisikan sebagai agency yang melayani perusahaan yang butuh website, platform, atau produk digital. Raven adalah vendornya, bukan Kelompok 5 sebagai perorangan.
+
+| Anggota | Jabatan | Peran di agency |
+|---|---|---|
+| Rizky | CEO | IT Business Analyst |
+| Evan | CTO | Project Manager dan Backend Developer |
+| Vassell | COO | Cloud Engineer dan UI/UX Designer |
+| Raka | CFO | Quality Assurance dan Front-end Developer |
+
+Situs baru dibangun dengan Vue 3, Vite, dan Tailwind CSS di folder [`raven-web/`](raven-web/). Peta folder dan cara menemukan fitur ada di [`raven-web/README.md`](raven-web/README.md).
+
+```bash
+cd raven-web
+npm install
+npm run dev
+```
+
+
 <br/>
 
 <div align="center">
