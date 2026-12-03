@@ -47,7 +47,7 @@ raven-web/
    │  └─ sections/
    │     ├─ home/             bagian khusus Home (Hero, StatsRow, ServicesWorks, WhyRaven, TeamTeaser)
    │     └─ shared/           dipakai banyak halaman (CtaBand, ProcessSteps)
-   └─ assets/images/          team, work
+   └─ assets/images/          team, work, home (ilustrasi gedung hero)
 ```
 
 ## Cara menemukan sesuatu
