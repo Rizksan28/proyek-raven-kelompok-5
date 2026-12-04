@@ -34,7 +34,8 @@ watchEffect(() => { document.title = `${project.name} | Raven` })
 
   <section class="container-page">
     <div class="flex flex-wrap items-center gap-4">
-      <BaseButton :href="project.liveUrl" target="_blank" rel="noopener" arrow>{{ $t('Buka live demo', 'Open live demo') }}</BaseButton>
+      <BaseButton v-if="project.liveUrl" :href="project.liveUrl" target="_blank" rel="noopener" arrow>{{ $t('Buka live demo', 'Open live demo') }}</BaseButton>
+      <BaseButton v-if="project.repoUrl" :href="project.repoUrl" target="_blank" rel="noopener" :variant="project.liveUrl ? 'secondary' : 'primary'" arrow>{{ $t('Lihat kode di GitHub', 'View code on GitHub') }}</BaseButton>
       <p v-if="project.result" class="text-sm font-semibold">{{ $t(project.result) }}</p>
     </div>
     <img :src="project.cover" :alt="`${$t('Tampilan proyek', 'Project preview')} ${project.name}`" class="mt-10 aspect-[16/10] w-full rounded-2xl object-cover" />

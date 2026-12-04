@@ -60,6 +60,9 @@ raven-web/
 | Role, specialties, LinkedIn, dan link portfolio anggota | `src/data/team.js` (array `links`) |
 | Terjemahan teks (ID/EN) | Di data: `L('indonesia', 'english')`. Di template: `$t('indonesia', 'english')` |
 | Screenshot proyek | `src/assets/images/work/<slug>/` |
+| Tautan kode GitHub proyek (tombol "Lihat kode di GitHub") | `src/data/projects.js` (field `repoUrl`; `liveUrl` boleh kosong, tombol demo otomatis hilang) |
+| Scrollbar khusus (warna thumb dan jalur) | `src/styles/main.css` (blok `::-webkit-scrollbar`) |
+| Daftar karya saat ini | PHARVIA, AMANIN, BRREAD!, CATCH & CLASH, AETHER, PASARAKAR, RAVEN WEBSITE |
 | Tampilan satu halaman | `src/pages/<Nama>Page.vue` |
 | Hero di Home | `src/components/sections/home/HeroSection.vue` |
 | Smooth scroll (Lenis) | `src/composables/useLenis.js` |

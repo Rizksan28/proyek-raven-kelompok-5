@@ -16,6 +16,22 @@ import ravenCover from '../assets/images/work/raven/cover.jpg'
 import ravenHome from '../assets/images/work/raven/home.jpg'
 import ravenServices from '../assets/images/work/raven/services.jpg'
 import ravenTeam from '../assets/images/work/raven/team.jpg'
+import brreadCover from '../assets/images/work/brread/cover.jpg'
+import brreadBuilder from '../assets/images/work/brread/builder.jpg'
+import brreadMenu from '../assets/images/work/brread/menu.jpg'
+import catchCover from '../assets/images/work/catchclash/cover.jpg'
+import catchReel from '../assets/images/work/catchclash/reel.jpg'
+import catchPond from '../assets/images/work/catchclash/pond.jpg'
+import aetherCover from '../assets/images/work/aether/cover.jpg'
+import aetherHome from '../assets/images/work/aether/home.jpg'
+import aetherScent from '../assets/images/work/aether/scent.jpg'
+import aetherDiscovery from '../assets/images/work/aether/discovery.jpg'
+import aetherCircle from '../assets/images/work/aether/circle.jpg'
+import pasarHome from '../assets/images/work/pasarakar/home.jpg'
+import pasarHarga from '../assets/images/work/pasarakar/harga.jpg'
+import pasarOrder from '../assets/images/work/pasarakar/order.jpg'
+import pasarKredit from '../assets/images/work/pasarakar/kredit.jpg'
+import pasarCover from '../assets/images/work/pasarakar/cover.jpg'
 import pharviaAward from '../assets/images/work/pharvia-award.jpg'
 import amaninRise from '../assets/images/work/amanin-rise-presentation.png'
 
@@ -108,6 +124,165 @@ export const projects = [
     ],
     proof: { image: amaninRise, caption: L('Presentasi AMANIN di RISE 2026', 'AMANIN presentation at RISE 2026') },
     note: L('Prototype saat ini menilai risiko dengan aturan tetap, bukan model machine learning. Skor rendah bukan jaminan aman.', 'The prototype currently scores risk with fixed rules, not a machine learning model. A low score is not a guarantee of safety.'),
+  },
+  {
+    slug: 'brread',
+    name: 'BRREAD!',
+    type: L('Proyek mata kuliah', 'Course project'),
+    sector: 'Food and Retail',
+    year: '2026',
+    summary: L('Toko es krim sandwich dengan builder 3D langsung, keranjang, dan portal staf untuk stok, shift, akuntansi, dan penjualan dalam satu aplikasi.', 'An ice cream sandwich shop with a live 3D builder, cart and checkout, and a staff portal for stock, shifts, accounting, and sales in one app.'),
+    capabilities: ['Web app', 'UI/UX', 'Back office'],
+    result: '',
+    cover: brreadCover,
+    status: L('Aplikasi web lengkap, siap dijalankan dengan Docker', 'Complete web app, ready to run with Docker'),
+    team: L('Proyek kewirausahaan Kelompok 6', 'Entrepreneurship project, Group 6'),
+    liveUrl: '',
+    repoUrl: 'https://github.com/vassellenha/KWU-BRREAD',
+    overview: L('Pelanggan merancang sandwich mereka sendiri di builder lalu memesannya dari etalase. Aplikasi yang sama memuat back office: setiap pesanan masuk ke stok bahan (MRP), shift karyawan, arus kas, dan penjualan.', 'Customers design their own sandwich in a live builder and order it from the storefront. The same app holds the back office: every order feeds ingredient stock (MRP), staff shifts, cash flow, and sales.'),
+    challenges: [
+      L('Pelanggan perlu melihat hasil pilihan roti, es krim, dan topping sebelum membayar.', 'Customers need to see their choice of bread, ice cream, and toppings before they pay.'),
+      L('Usaha kecil butuh stok, jadwal, dan pembukuan tanpa banyak aplikasi terpisah.', 'A small business needs stock, scheduling, and bookkeeping without many separate apps.'),
+      L('Harga dan resep harus konsisten antara etalase dan hitungan HPP.', 'Prices and recipes have to stay consistent between the storefront and the cost sheet.'),
+    ],
+    features: [
+      { title: 'Brread! Studio', text: L('Builder 3D yang bisa diputar 360 derajat, dengan tampilan terurai per lapisan dan kombinasi andalan satu klik.', 'A 3D builder you can turn a full 360 degrees, with an exploded layer view and one-click signature combos.') },
+      { title: L('Keranjang dan checkout', 'Cart and checkout'), text: L('Keranjang bertahan saat halaman dimuat ulang, dan server selalu menagih harga terkini.', 'The cart survives a refresh, and the server always charges current prices.') },
+      { title: L('Portal staf', 'Staff portal'), text: L('Stok bahan (MRP), shift karyawan, akuntansi, dan penjualan, semuanya terhubung ke pesanan.', 'Ingredient stock (MRP), staff shifts, accounting, and sales, all connected to orders.') },
+      { title: L('Menu yang dinamis', 'Dynamic menu'), text: L('Halaman Home dan About mengikuti menu di database, jadi perubahan rasa atau topping langsung tampil.', 'Home and About follow the menu in the database, so flavor or topping changes show up right away.') },
+    ],
+    contributions: [
+      { member: 'Vassell', short: L('Pengembangan aplikasi web', 'Web app development'), text: L('Membangun aplikasi Laravel: etalase, builder 3D, keranjang, dan portal staf, serta menyiapkan Docker.', 'Built the Laravel app: storefront, 3D builder, cart, and staff portal, and set up Docker.') },
+    ],
+    stack: ['Laravel 13', 'PHP 8.3', 'Tailwind CSS 4', 'Alpine.js', 'SQLite', 'Docker'],
+    layout: 'wide',
+    screens: [],
+    wideScreens: [
+      { image: brreadBuilder, caption: L('Dari lapisan ke sandwich', 'From layers to sandwich') },
+      { image: brreadMenu, caption: L('Menu dan rasa', 'Menu and flavors') },
+    ],
+    proof: null,
+    note: L('Data harga mengikuti simulasi HPP tugas kewirausahaan. Belum ada penjualan nyata.', 'Prices follow the cost simulation from the entrepreneurship assignment. There are no real sales yet.'),
+  },
+  {
+    slug: 'catch-and-clash',
+    name: 'CATCH & CLASH',
+    type: L('Proyek game', 'Game project'),
+    sector: 'Gaming',
+    year: '2026',
+    summary: L('Game mancing di Roblox: lempar kail, tunggu gigitan, lalu adu refleks di minigame reel yang seluruh hitungannya dijalankan server.', 'A fishing game on Roblox: cast, wait for a bite, then race your reflexes in a reel minigame that the server fully calculates.'),
+    capabilities: ['Game design', 'Gameplay scripting', 'Server logic'],
+    result: '',
+    cover: catchCover,
+    status: L('Proyek Roblox yang bisa dijalankan lewat Rojo', 'Roblox project you can run through Rojo'),
+    team: L('Proyek individu', 'Solo project'),
+    liveUrl: '',
+    repoUrl: 'https://github.com/vassellenha/CatchAndClash_Roblox_Project',
+    overview: L('Ikan yang berhasil ditarik menjadi uang, uang tercatat di leaderstats, dan progres pemain tersimpan di DataStore. Visualnya dibangun prosedural: joran, ikan hias, gelembung, sampai terrain kolam, tanpa aset eksternal.', 'Fish you reel in turn into cash, cash lands in leaderstats, and player progress is saved in DataStore. The visuals are built procedurally: rod, fish, bubbles, and even the pond terrain, with no external assets.'),
+    challenges: [
+      L('Minigame berbasis refleks mudah dicurangi jika hitungannya ada di client.', 'A reflex minigame is easy to cheat if the logic lives on the client.'),
+      L('Drop rate perlu terasa adil tetapi tetap membuat ikan langka berharga.', 'Drop rates have to feel fair while keeping rare fish valuable.'),
+      L('Visual yang banyak tidak boleh membebani server.', 'Heavy visuals must not burden the server.'),
+    ],
+    features: [
+      { title: L('Minigame reel', 'Reel minigame'), text: L('Jaga indikator di dalam zona ikan yang bergeser acak sampai progress penuh.', 'Keep the indicator inside a fish zone that drifts randomly until progress fills.') },
+      { title: L('5 tier rarity', '5 rarity tiers'), text: L('Common sampai Mythical. Makin langka, zona makin sempit dan gerak makin liar.', 'Common to Mythical. The rarer the fish, the narrower the zone and the wilder the movement.') },
+      { title: 'Anti-cheat', text: L('Client hanya melaporkan tombol sedang ditahan. Progress, zona, dan hasil dihitung di server.', 'The client only reports that the button is held. Progress, zone, and result are computed on the server.') },
+      { title: L('Kolam yang hidup', 'A living pond'), text: L('Ikan hias dan gelembung dirender di sisi client, jadi server tetap ringan.', 'Ambient fish and bubbles render on the client, keeping the server light.') },
+    ],
+    contributions: [
+      { member: 'Vassell', short: L('Desain dan scripting game', 'Game design and scripting'), text: L('Merancang dan membuat seluruh game: minigame reel, tabel drop rate, joran prosedural, dan penyimpanan progres.', 'Designed and built the whole game: the reel minigame, drop rate table, procedural rod, and progress saving.') },
+    ],
+    stack: ['Roblox Studio', 'Luau', 'Rojo', 'DataStore'],
+    layout: 'wide',
+    screens: [],
+    wideScreens: [
+      { image: catchReel, caption: L('Telemetri minigame reel', 'Reel minigame telemetry') },
+      { image: catchPond, caption: L('Rancangan kolam', 'Pond layout') },
+    ],
+    proof: null,
+    note: '',
+  },
+  {
+    slug: 'aether',
+    name: 'AETHER',
+    type: L('Product concept', 'Product concept'),
+    sector: 'Wellness Tech',
+    year: '2026',
+    summary: L('Aplikasi pendamping perhiasan pintar yang membaca biometrik dan merespons dengan aroma terapi untuk membantu menurunkan stres.', 'A companion app for smart jewelry that reads biometrics and responds with therapeutic scents to help ease stress.'),
+    capabilities: ['UI/UX', 'Mobile web', 'Data visualization'],
+    result: '',
+    cover: aetherCover,
+    status: L('Prototype mobile web', 'Mobile web prototype'),
+    team: L('Repository Rizky', 'Rizky\'s repository'),
+    liveUrl: '',
+    repoUrl: 'https://github.com/Rizksan28/AETHER-APP',
+    overview: L('AETHER memadukan neurosains dan perhiasan. Aplikasi menampilkan status perangkat, kontrol aroma dan intensitas kartrid, grafik tren stres mingguan, serta program loyalitas.', 'AETHER blends neuroscience and fine jewelry. The app shows device status, scent and intensity controls for the cartridges, weekly stress trend charts, and a loyalty program.'),
+    challenges: [
+      L('Data biometrik perlu terbaca sekilas, bukan seperti dashboard medis.', 'Biometric data has to read at a glance, not like a medical dashboard.'),
+      L('Kontrol perangkat harus sederhana saat pengguna sedang stres.', 'Device controls must stay simple when the user is stressed.'),
+    ],
+    features: [
+      { title: L('Status perangkat', 'Device status'), text: L('Baterai, aroma aktif, dan mode biometrik, dengan tombol Spray Now.', 'Battery, active scent, and biometric mode, with a Spray Now button.') },
+      { title: L('Kontrol aroma', 'Scent control'), text: L('Pilih kartrid dan atur intensitas aroma.', 'Pick a cartridge and set the scent intensity.') },
+      { title: 'Discovery', text: L('Grafik penurunan stres mingguan, wawasan Emotion AI, dan artikel.', 'A weekly stress reduction chart, Emotion AI insights, and articles.') },
+      { title: 'Circle', text: L('Profil anggota, poin loyalitas yang bisa ditukar, dan riwayat pesanan.', 'Member profile, redeemable loyalty points, and order history.') },
+    ],
+    contributions: [
+      { member: 'Rizky', short: L('Pengembangan prototype', 'Prototype development'), text: L('Membangun prototype aplikasi: alur onboarding, daftar dan masuk, serta empat halaman utama.', 'Built the app prototype: onboarding, sign up and sign in, and the four main pages.') },
+    ],
+    stack: ['HTML', 'CSS', 'JavaScript', 'Chart.js'],
+    layout: 'phones',
+    screens: [
+      { image: aetherHome, caption: L('Beranda dan status perangkat', 'Home and device status') },
+      { image: aetherScent, caption: L('Kontrol aroma', 'Scent control') },
+      { image: aetherDiscovery, caption: 'Discovery' },
+      { image: aetherCircle, caption: 'Circle' },
+    ],
+    wideScreens: [],
+    proof: null,
+    note: L('Data pada layar adalah data contoh untuk prototype. Perangkat dan pengguna nyata belum ada.', 'The data on screen is sample data for the prototype. There is no real device or user yet.'),
+  },
+  {
+    slug: 'pasarakar',
+    name: 'PASARAKAR',
+    type: L('Product concept', 'Product concept'),
+    sector: 'AgriTech',
+    year: '2026',
+    summary: L('Aplikasi dari desa untuk Indonesia: petani memantau harga, menjual panen bersama, dan melihat akses kredit, bahkan saat sinyal hilang.', 'An app from villages for Indonesia: farmers track prices, sell harvests together, and see credit access, even when the signal drops.'),
+    capabilities: ['UI/UX', 'Front-end', 'Offline-first'],
+    result: '',
+    cover: pasarCover,
+    status: L('Prototype web dengan front-end React dan backend Go', 'Web prototype with a React front-end and Go backend'),
+    team: L('Repository Rizky', 'Rizky\'s repository'),
+    liveUrl: '',
+    repoUrl: 'https://github.com/Rizksan28/PasarAkar-APP',
+    overview: L('Petani mendaftarkan stok, bergabung ke pesanan kolektif untuk mencapai target volume, dan melihat prediksi harga serta profil kelayakan kredit. Stok yang dicatat tanpa sinyal tersimpan lokal lalu disinkronkan.', 'Farmers register stock, join collective orders to reach volume targets, and see price predictions and a credit eligibility profile. Stock logged without signal is saved locally and synced later.'),
+    challenges: [
+      L('Petani menjual sendiri-sendiri sehingga harga jual rendah.', 'Farmers sell individually, which keeps selling prices low.'),
+      L('Sinyal di desa sering tidak stabil.', 'Village connectivity is often unstable.'),
+      L('Akses kredit sulit tanpa riwayat dan dokumen yang rapi.', 'Credit is hard to reach without tidy records and documents.'),
+    ],
+    features: [
+      { title: L('Prediksi harga', 'Price prediction'), text: L('Grafik harga 7 dan 30 hari per komoditas, disertai rekomendasi kapan menjual.', '7 and 30 day price charts per commodity, with a recommendation on when to sell.') },
+      { title: L('Order kolektif', 'Collective orders'), text: L('Kontribusi panen petani digabung sampai target minimum, lalu ditawarkan ke pembeli.', 'Farmers\' harvest contributions are pooled up to a minimum target, then offered to buyers.') },
+      { title: L('Profil kredit', 'Credit profile'), text: L('Kelengkapan dokumen, estimasi limit, dan pilihan bank mitra.', 'Document checklist, estimated limit, and partner bank options.') },
+      { title: L('Mode offline', 'Offline mode'), text: L('Antrean data tersimpan lokal dan bisa disinkronkan saat koneksi tersedia.', 'A queue of data is stored locally and can sync when a connection is available.') },
+    ],
+    contributions: [
+      { member: 'Rizky', short: L('Pengembangan prototype', 'Prototype development'), text: L('Membangun prototype: front-end React, alur order kolektif dan kredit, serta backend Go di Vercel.', 'Built the prototype: React front-end, the collective order and credit flows, and a Go backend on Vercel.') },
+    ],
+    stack: ['React', 'Vite', 'Go', 'Vercel'],
+    layout: 'phones',
+    screens: [
+      { image: pasarHome, caption: L('Beranda', 'Home') },
+      { image: pasarHarga, caption: L('Prediksi harga', 'Price prediction') },
+      { image: pasarOrder, caption: L('Order kolektif', 'Collective orders') },
+      { image: pasarKredit, caption: L('Profil kredit', 'Credit profile') },
+    ],
+    wideScreens: [],
+    proof: null,
+    note: L('Data pada layar adalah data contoh untuk prototype. Belum ada pengguna atau mitra bank nyata.', 'The data on screen is sample data for the prototype. There are no real users or partner banks yet.'),
   },
   {
     slug: 'raven-website',
