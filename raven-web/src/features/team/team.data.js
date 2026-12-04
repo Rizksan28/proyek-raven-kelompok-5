@@ -1,4 +1,4 @@
-// Anggota tim dan perannya di agency. Foto ada di src/assets/images/team.
+// Anggota tim dan perannya di agency. Foto ada di src/features/team/images.
 // links: type 'linkedin' atau 'portfolio'. Tambah objek baru untuk link lain.
 import { L } from '@/shared/composables/useLang.js'
 import raka from '@/features/team/images/raka.webp'

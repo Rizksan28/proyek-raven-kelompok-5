@@ -4,7 +4,7 @@ import { watch } from 'vue'
 import { scrollTopNow } from '@/shared/composables/useLenis.js'
 import { lang, t, L } from '@/shared/composables/useLang.js'
 
-// Satu baris = satu halaman. Komponen halaman ada di src/pages.
+// Satu baris = satu halaman. Komponen halaman ada di src/features.
 const routes = [
   { path: '/', name: 'home', component: () => import('@/features/home/HomePage.vue'), meta: { title: L('Digital Agency', 'Digital Agency') } },
   { path: '/services', name: 'services', component: () => import('@/features/services/ServicesPage.vue'), meta: { title: 'Services' } },

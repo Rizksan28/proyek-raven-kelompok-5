@@ -1,5 +1,5 @@
 // Karya Raven. Satu objek = satu kartu di /work dan satu halaman detail di /work/<slug>.
-// Gambar ada di src/assets/images/work/<slug>.
+// Gambar ada di src/features/work/images/<slug>.
 import { L } from '@/shared/composables/useLang.js'
 import pharviaCover from '@/features/work/images/pharvia/cover.jpg'
 import pharviaHome from '@/features/work/images/pharvia/home.jpg'
