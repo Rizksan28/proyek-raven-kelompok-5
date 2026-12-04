@@ -13,7 +13,7 @@ const stats = [
 </script>
 
 <template>
-  <section class="container-page">
+  <section data-learn="stats" class="container-page">
     <dl class="grid grid-cols-2 gap-y-8 border-y border-line py-10 lg:grid-cols-4">
       <div v-for="(s, i) in stats" :key="s.label" v-reveal="{ delay: i * 80 }">
         <dt class="display text-[clamp(2.75rem,5vw,4rem)] text-brand">{{ s.value }}</dt>

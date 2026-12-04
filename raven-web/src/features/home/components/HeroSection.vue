@@ -8,7 +8,7 @@ const steps = ['Analysis', 'Design', 'Development', 'Launch']
 </script>
 
 <template>
-  <section class="container-page grid items-center gap-12 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pb-24">
+  <section data-learn="hero" class="container-page grid items-center gap-12 pb-16 pt-14 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:gap-10 lg:pb-24">
     <div>
       <Eyebrow v-reveal>{{ site.descriptor }} · {{ site.location }}</Eyebrow>
       <h1 class="display mt-7 text-[clamp(2.75rem,6vw,5.25rem)]">

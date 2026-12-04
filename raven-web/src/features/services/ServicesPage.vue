@@ -8,7 +8,7 @@ import { services } from '@/features/services/services.data.js'
 <template>
   <PageHero eyebrow="Services" :title="$t('Layanan yang kami', 'Services we')" :accent="$t('kerjakan', 'deliver')" :text="$t('Setiap layanan dipegang spesialis berbeda, tapi dikerjakan dalam satu alur supaya tidak ada yang terlewat.', 'Each service is led by a different specialist, yet delivered in one flow so nothing is missed.')" />
 
-  <section class="container-page section !pt-14">
+  <section data-learn="service" class="container-page section !pt-14">
     <div class="border-t border-line">
       <article v-for="(s, i) in services" :key="s.id" v-reveal class="grid gap-5 border-b border-line py-9 md:grid-cols-[4rem_1fr_1fr_auto] md:gap-10">
         <span class="wide text-[11px] text-brand">0{{ i + 1 }}</span>

@@ -41,7 +41,7 @@ const field = 'mt-2 w-full rounded-lg border border-line bg-white px-4 py-3 text
       </dl>
     </div>
 
-    <form class="rounded-2xl bg-soft p-7 sm:p-9" @submit.prevent="submit">
+    <form data-learn="contact" class="rounded-2xl bg-soft p-7 sm:p-9" @submit.prevent="submit">
       <label class="block text-sm font-semibold">{{ $t('Nama', 'Name') }}
         <input v-model="form.name" required type="text" autocomplete="name" :class="field" />
       </label>

@@ -8,7 +8,7 @@ import BaseButton from '@/shared/ui/BaseButton.vue'
 
 <template>
   <!-- Layanan -->
-  <section class="container-page section">
+  <section data-learn="servicesworks" class="container-page section">
     <div class="grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
       <div>
         <Eyebrow v-reveal>{{ $t('Layanan kami', 'Our services') }}</Eyebrow>

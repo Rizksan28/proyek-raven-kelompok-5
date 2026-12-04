@@ -10,7 +10,7 @@ const tint = ['bg-brand/10', 'bg-soft', 'bg-sky/30', 'bg-brand/15']
 <template>
   <PageHero eyebrow="Team" :title="$t('Tim di balik', 'The team behind')" accent="Raven" :text="$t('Empat spesialis. Masing-masing memegang satu bidang di agency, dan semuanya terlibat dari diskusi awal sampai rilis.', 'Four specialists. Each owns one area of the agency, and all of them are involved from the first discussion to launch.')" />
 
-  <section class="container-page section !pt-14">
+  <section data-learn="teamcard" class="container-page section !pt-14">
     <article
       v-for="(m, i) in team" :key="m.name" v-reveal
       class="grid items-center gap-8 border-t border-line py-12 md:grid-cols-[minmax(0,0.8fr)_1.2fr] md:gap-16"

@@ -4,7 +4,7 @@ defineProps({ type: { type: String, required: true }, url: { type: String, requi
 </script>
 
 <template>
-  <a :href="url" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-line bg-white/60 px-4 py-2 text-sm font-medium transition-colors hover:border-brand hover:text-brand">
+  <a data-learn="social" :href="url" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-line bg-white/60 px-4 py-2 text-sm font-medium transition-colors hover:border-brand hover:text-brand">
     <svg v-if="type === 'linkedin'" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
       <rect x="3" y="3" width="18" height="18" rx="4" />
       <circle cx="8.2" cy="8.3" r="1.1" fill="currentColor" stroke="none" />

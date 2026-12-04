@@ -4,7 +4,7 @@ import Eyebrow from '@/shared/ui/Eyebrow.vue'
 </script>
 
 <template>
-  <section class="container-page section">
+  <section data-learn="process" class="container-page section">
     <Eyebrow v-reveal>{{ $t('Cara kerja', 'How we work') }}</Eyebrow>
     <h2 v-reveal class="display mt-6 text-[clamp(2rem,4vw,3.25rem)]">{{ $t('Dari ide sampai', 'From idea to') }} <span class="text-brand">{{ $t('rilis', 'launch') }}</span>.</h2>
     <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

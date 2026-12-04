@@ -5,7 +5,7 @@ import BaseButton from '@/shared/ui/BaseButton.vue'
 </script>
 
 <template>
-  <section class="container-page section">
+  <section data-learn="teamteaser" class="container-page section">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
         <Eyebrow v-reveal>{{ $t('Tim', 'The team') }}</Eyebrow>

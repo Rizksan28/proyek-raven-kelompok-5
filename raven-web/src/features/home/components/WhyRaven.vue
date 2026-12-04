@@ -18,7 +18,7 @@ onBeforeUnmount(() => io?.disconnect())
 </script>
 
 <template>
-  <section class="bg-soft">
+  <section data-learn="why" class="bg-soft">
     <div class="container-page section grid gap-8 md:grid-cols-2 md:gap-16">
       <div>
         <div class="md:sticky md:top-[26vh]">

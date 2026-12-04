@@ -14,7 +14,7 @@ const styles = {
 </script>
 
 <template>
-  <component
+  <component data-learn="button"
     :is="to ? 'RouterLink' : href ? 'a' : 'button'"
     :to="to || undefined"
     :href="href || undefined"

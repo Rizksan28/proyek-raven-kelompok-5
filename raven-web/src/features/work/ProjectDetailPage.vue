@@ -26,7 +26,7 @@ watchEffect(() => { document.title = `${project.name} | Raven` })
 </script>
 
 <template>
-  <div class="container-page pt-10">
+  <div data-learn="detail" class="container-page pt-10">
     <RouterLink to="/work" class="text-sm font-semibold text-muted hover:text-brand">← {{ $t('Semua karya', 'All work') }}</RouterLink>
   </div>
 
@@ -39,7 +39,7 @@ watchEffect(() => { document.title = `${project.name} | Raven` })
       <p v-if="project.result" class="text-sm font-semibold">{{ $t(project.result) }}</p>
     </div>
     <img :src="project.cover" :alt="`${$t('Tampilan proyek', 'Project preview')} ${project.name}`" class="mt-10 aspect-[16/10] w-full rounded-2xl object-cover" />
-    <dl class="mt-10 grid gap-6 border-y border-line py-8 sm:grid-cols-2 lg:grid-cols-5">
+    <dl data-learn="detailfacts" class="mt-10 grid gap-6 border-y border-line py-8 sm:grid-cols-2 lg:grid-cols-5">
       <div v-for="[label, value] in facts" :key="label.en">
         <dt class="wide text-[10px] text-muted">{{ $t(label) }}</dt>
         <dd class="mt-2 text-sm font-semibold leading-relaxed">{{ $t(value) }}</dd>
@@ -78,7 +78,7 @@ watchEffect(() => { document.title = `${project.name} | Raven` })
   <section class="container-page section">
     <Eyebrow v-reveal>{{ $t('Tim dan peran', 'Team and roles') }}</Eyebrow>
     <h2 v-reveal class="display mt-6 max-w-3xl text-[clamp(1.75rem,3.5vw,2.75rem)]">{{ $t('Siapa mengerjakan apa', 'Who did what') }}</h2>
-    <ul class="mt-10 grid gap-5 sm:grid-cols-2" :class="crew.length > 3 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'">
+    <ul data-learn="crew" class="mt-10 grid gap-5 sm:grid-cols-2" :class="crew.length > 3 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'">
       <li v-for="(m, i) in crew" :key="m.member" v-reveal="{ delay: i * 80 }" class="rounded-2xl border border-line bg-white/60 p-6">
         <div class="flex items-center gap-4">
           <img :src="m.photo" :alt="m.member" loading="lazy" class="h-14 w-14 shrink-0 rounded-full bg-soft object-cover object-top" />

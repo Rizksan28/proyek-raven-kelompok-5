@@ -59,7 +59,7 @@ npm run dev      # http://localhost:5173
 npm run build    # hasil di raven-web/dist
 ```
 
-Kalau gambar tampil kosong atau rusak, jalankan `git lfs pull` sekali lagi. Peta folder dan cara menemukan fitur ada di [`raven-web/README.md`](raven-web/README.md). Deploy dilakukan dari folder `raven-web` dengan `npx vercel --prod`.
+Kalau gambar tampil kosong atau rusak, jalankan `git lfs pull` sekali lagi. Peta folder dan cara menemukan fitur ada di [`raven-web/README.md`](raven-web/README.md). Tombol "Mode Belajar" di navbar menampilkan tooltip konsep UI Lanjut di setiap komponen. Deploy dilakukan dari folder `raven-web` dengan `npx vercel --prod`.
 
 ### Aturan branch
 

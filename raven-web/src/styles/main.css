@@ -55,3 +55,7 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Mode Belajar: tandai komponen yang punya penjelasan */
+body.learn-on [data-learn] { outline: 1.5px dashed rgb(10 47 208 / 0.55); outline-offset: -2px; }
+body.learn-on [data-learn]:hover { outline-style: solid; background-color: rgb(143 163 255 / 0.12); }

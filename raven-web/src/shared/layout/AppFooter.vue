@@ -4,7 +4,7 @@ import BaseWordmark from '@/shared/ui/BaseWordmark.vue'
 </script>
 
 <template>
-  <footer class="bg-navy text-white">
+  <footer data-learn="footer" class="bg-navy text-white">
     <div class="container-page grid gap-10 py-16 md:grid-cols-[1.5fr_1fr_1fr]">
       <div>
         <BaseWordmark light size="text-[40px]" />

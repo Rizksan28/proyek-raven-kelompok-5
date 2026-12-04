@@ -57,11 +57,14 @@ raven-web/
    │
    └─ shared/                  DIPAKAI BANYAK HALAMAN
       ├─ layout/               AppNavbar, AppFooter, ScrollProgress
-      ├─ ui/                   BaseButton, BaseWordmark (logo teks), Eyebrow (label bergaris), PageHero, LangSwitch (tombol ID/EN), SocialLink (link berikon)
+      ├─ ui/                   BaseButton, BaseWordmark (logo teks), Eyebrow (label bergaris), PageHero, LangSwitch (tombol ID/EN), SocialLink (link berikon), LearnToggle (tombol Mode Belajar), LearnTooltip (tooltip konsep)
       ├─ sections/             CtaBand, ProcessSteps
-      ├─ composables/          useLang (bahasa ID/EN), useLenis (smooth scroll), useReveal (animasi muncul), useParallax (efek geser)
-      └─ data/site.data.js     nama, tagline, email, menu navigasi
+      ├─ composables/          useLang (bahasa ID/EN), useLenis (smooth scroll), useReveal (animasi muncul), useParallax (efek geser), useLearn (state Mode Belajar)
+      └─ data/                 site.data.js (nama, tagline, email, menu), learn.data.js (isi tooltip Mode Belajar)
 ```
+
+## Mode Belajar
+Tombol "Mode Belajar" di navbar menyalakan garis putus pada setiap komponen. Arahkan kursor (atau fokus dengan keyboard) ke komponen untuk melihat tooltip berisi nama file, konsep UI Lanjut yang dipakai (props, slot, v-for, computed, v-model, dan seterusnya), serta penjelasan singkat dalam dua bahasa. Pilihan tersimpan di browser.
 
 ## Cari berdasarkan halaman
 
@@ -89,6 +92,7 @@ raven-web/
 | Tombol, label, logo teks | `shared/ui/` |
 | Navbar dan footer | `shared/layout/` |
 | Ganti bahasa ID/EN | `shared/composables/useLang.js` dan `shared/ui/LangSwitch.vue` |
+| Tooltip Mode Belajar (konsep UI Lanjut per komponen) | isi di `shared/data/learn.data.js`, dipasang lewat atribut `data-learn="kunci"` di komponen, tampilan di `shared/ui/LearnTooltip.vue` |
 | Warna, font, scrollbar | `styles/main.css` |
 | Daftar URL | `router/index.js` |
 | Screenshot proyek | `features/work/images/<slug>/` |

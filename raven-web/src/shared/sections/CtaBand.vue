@@ -8,7 +8,7 @@ defineProps({
 </script>
 
 <template>
-  <section class="container-page pb-16 sm:pb-24">
+  <section data-learn="cta" class="container-page pb-16 sm:pb-24">
     <div class="rounded-[28px] bg-brand px-6 py-16 text-white sm:px-14 sm:py-24">
       <p v-reveal class="wide flex items-center gap-4 text-[11px] text-sky"><span class="h-px w-8 bg-sky"></span>{{ $t('Punya proyek digital?', 'Have a digital project?') }}</p>
       <h2 v-reveal class="display mt-6 max-w-3xl text-[clamp(2.5rem,6.5vw,5.5rem)]">{{ $t(line1) }} {{ $t(line2) }}</h2>

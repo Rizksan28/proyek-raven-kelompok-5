@@ -129,7 +129,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div @mouseenter="paused = true" @mouseleave="paused = false" @focusin="paused = true" @focusout="paused = false">
+  <div data-learn="arc" @mouseenter="paused = true" @mouseleave="paused = false" @focusin="paused = true" @focusout="paused = false">
     <div
       ref="stage"
       class="relative mx-auto w-full cursor-grab select-none overflow-hidden rounded-3xl bg-navy active:cursor-grabbing"

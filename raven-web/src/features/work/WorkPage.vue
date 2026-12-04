@@ -10,7 +10,7 @@ const photo = (name) => team.find((m) => m.name === name)?.photo
 <template>
   <PageHero eyebrow="Work" :title="$t('Karya', 'Selected')" :accent="$t('terpilih', 'work')" :text="$t('Konsep produk yang kami rancang dan buat prototype-nya. Klik salah satu untuk melihat detail proyeknya.', 'Product concepts we designed and prototyped. Click one to see the project details.')" />
 
-  <section class="container-page section !pt-14">
+  <section data-learn="workcard" class="container-page section !pt-14">
     <div class="grid gap-x-8 gap-y-14 border-t border-line pt-12 md:grid-cols-2">
       <RouterLink
         v-for="(p, i) in projects" :key="p.slug" v-reveal="{ delay: (i % 2) * 100 }"

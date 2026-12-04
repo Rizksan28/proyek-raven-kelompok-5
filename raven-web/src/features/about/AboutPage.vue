@@ -36,14 +36,14 @@ const principles = [
 
   <section class="bg-soft">
     <div class="container-page grid gap-8 py-14 sm:grid-cols-3 sm:py-20">
-      <div v-for="(f, i) in facts" :key="f.label.en" v-reveal="{ delay: i * 100 }">
+      <div data-learn="reveal" v-for="(f, i) in facts" :key="f.label.en" v-reveal="{ delay: i * 100 }">
         <p class="display text-[clamp(3.5rem,7vw,5.5rem)] text-brand">{{ f.value }}</p>
         <p class="mt-1 text-sm text-muted">{{ $t(f.label) }}</p>
       </div>
     </div>
   </section>
 
-  <section class="container-page section">
+  <section data-learn="principles" class="container-page section">
     <Eyebrow v-reveal>{{ $t('Prinsip', 'Principles') }}</Eyebrow>
     <h2 v-reveal class="display mt-6 text-[clamp(2rem,4vw,3.25rem)]">{{ $t('Cara kami', 'How we') }} <span class="text-brand">{{ $t('bekerja', 'work') }}</span></h2>
     <div class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
