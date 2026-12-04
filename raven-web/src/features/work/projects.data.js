@@ -152,7 +152,10 @@ export const projects = [
       { title: L('Menu yang dinamis', 'Dynamic menu'), text: L('Halaman Home dan About mengikuti menu di database, jadi perubahan rasa atau topping langsung tampil.', 'Home and About follow the menu in the database, so flavor or topping changes show up right away.') },
     ],
     contributions: [
+      { member: 'Rizky', short: L('Kebutuhan fitur dan model bisnis', 'Feature needs and business model'), text: L('Menyusun kebutuhan fitur dari model bisnis Brread: alur pesan sandwich custom, peran pelanggan dan staf, serta batasan data harga.', 'Defined feature needs from the Brread business model: the custom sandwich ordering flow, customer and staff roles, and limits on pricing data.') },
+      { member: 'Evan', short: L('Perencanaan dan struktur data', 'Planning and data structure'), text: L('Mengatur rencana kerja dan merancang struktur data menu, topping, pesanan, dan akun staf.', 'Planned the work and designed the data structure for menu, toppings, orders, and staff accounts.') },
       { member: 'Vassell', short: L('Pengembangan aplikasi web', 'Web app development'), text: L('Membangun aplikasi Laravel: etalase, builder 3D, keranjang, dan portal staf, serta menyiapkan Docker.', 'Built the Laravel app: storefront, 3D builder, cart, and staff portal, and set up Docker.') },
+      { member: 'Raka', short: L('Pengujian alur pemesanan', 'Ordering flow testing'), text: L('Menguji alur dari builder sampai keranjang dan tampilan etalase di berbagai ukuran layar.', 'Tested the flow from the builder to the cart, and the storefront layout across screen sizes.') },
     ],
     stack: ['Laravel 13', 'PHP 8.3', 'Tailwind CSS 4', 'Alpine.js', 'SQLite', 'Docker'],
     layout: 'wide',
@@ -191,7 +194,10 @@ export const projects = [
       { title: L('Kolam yang hidup', 'A living pond'), text: L('Ikan hias dan gelembung dirender di sisi client, jadi server tetap ringan.', 'Ambient fish and bubbles render on the client, keeping the server light.') },
     ],
     contributions: [
+      { member: 'Rizky', short: L('Konsep dan target progres', 'Concept and progression targets'), text: L('Menyusun konsep loop permainan dan kebutuhan progres pemain, termasuk target peluang drop tiap tingkat kelangkaan.', 'Defined the game loop concept and player progression needs, including drop chance targets for each rarity tier.') },
+      { member: 'Evan', short: L('Perencanaan dan struktur proyek', 'Planning and project structure'), text: L('Mengatur rencana kerja, struktur proyek Rojo, dan rancangan data progres yang disimpan ke DataStore.', 'Planned the work, set up the Rojo project structure, and shaped the progress data saved to DataStore.') },
       { member: 'Vassell', short: L('Desain dan scripting game', 'Game design and scripting'), text: L('Merancang dan membuat seluruh game: minigame reel, tabel drop rate, joran prosedural, dan penyimpanan progres.', 'Designed and built the whole game: the reel minigame, drop rate table, procedural rod, and progress saving.') },
+      { member: 'Raka', short: L('Playtest dan pencatatan bug', 'Playtesting and bug logging'), text: L('Memainkan dan menguji minigame reel, drop rate, serta penyimpanan progres, lalu mencatat bug dan masukan balance.', 'Played and tested the reel minigame, drop rates, and progress saving, then logged bugs and balance feedback.') },
     ],
     stack: ['Roblox Studio', 'Luau', 'Rojo', 'DataStore'],
     layout: 'wide',
@@ -230,6 +236,9 @@ export const projects = [
     ],
     contributions: [
       { member: 'Rizky', short: L('Pengembangan prototype', 'Prototype development'), text: L('Membangun prototype aplikasi: alur onboarding, daftar dan masuk, serta empat halaman utama.', 'Built the app prototype: onboarding, sign up and sign in, and the four main pages.') },
+      { member: 'Evan', short: L('Perencanaan dan alur data', 'Planning and data flow'), text: L('Mengatur rencana kerja dan merancang alur data status perangkat, pengaturan aroma, dan data grafik.', 'Planned the work and shaped the data flow for device status, scent settings, and chart data.') },
+      { member: 'Vassell', short: L('UI/UX dan identitas visual', 'UI/UX and visual identity'), text: L('Merancang UI/UX aplikasi: alur onboarding, empat halaman utama, dan gaya visualnya.', 'Designed the app UI/UX: the onboarding flow, the four main pages, and their visual style.') },
+      { member: 'Raka', short: L('Pengujian tampilan dan interaksi', 'Interface and interaction testing'), text: L('Menguji onboarding, daftar dan masuk, serta interaksi di empat halaman utama pada ukuran layar ponsel.', 'Tested onboarding, sign up and sign in, and interactions across the four main pages at phone screen sizes.') },
     ],
     stack: ['HTML', 'CSS', 'JavaScript', 'Chart.js'],
     layout: 'phones',
@@ -271,6 +280,9 @@ export const projects = [
     ],
     contributions: [
       { member: 'Rizky', short: L('Pengembangan prototype', 'Prototype development'), text: L('Membangun prototype: front-end React, alur order kolektif dan kredit, serta backend Go di Vercel.', 'Built the prototype: React front-end, the collective order and credit flows, and a Go backend on Vercel.') },
+      { member: 'Evan', short: L('Perencanaan dan rancangan API', 'Planning and API design'), text: L('Mengatur rencana kerja dan merancang kontrak API untuk prediksi harga, order kolektif, dan profil kredit.', 'Planned the work and designed the API contract for price prediction, collective orders, and the credit profile.') },
+      { member: 'Vassell', short: L('UI/UX layar utama', 'Main screen UI/UX'), text: L('Merancang UI/UX empat layar utama (beranda, prediksi harga, order kolektif, profil kredit) dan tampilan mode offline.', 'Designed the UI/UX for the four main screens (home, price prediction, collective orders, credit profile) and the offline mode display.') },
+      { member: 'Raka', short: L('Pengujian alur dan mode offline', 'Flow and offline mode testing'), text: L('Menguji alur order kolektif, profil kredit, dan mode offline, termasuk sinkronisasi saat koneksi kembali.', 'Tested the collective order and credit flows and offline mode, including sync once a connection returns.') },
     ],
     stack: ['React', 'Vite', 'Go', 'Vercel'],
     layout: 'phones',
