@@ -1,8 +1,8 @@
 <script setup>
 import { onMounted, onBeforeUnmount } from 'vue'
-import AppNavbar from './components/layout/AppNavbar.vue'
-import AppFooter from './components/layout/AppFooter.vue'
-import { startLenis, stopLenis } from './composables/useLenis'
+import AppNavbar from '@/shared/layout/AppNavbar.vue'
+import AppFooter from '@/shared/layout/AppFooter.vue'
+import { startLenis, stopLenis } from '@/shared/composables/useLenis.js'
 
 onMounted(startLenis)
 onBeforeUnmount(stopLenis)

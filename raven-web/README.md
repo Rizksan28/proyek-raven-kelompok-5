@@ -11,69 +11,98 @@ npm run dev      # http://localhost:5173
 npm run build    # hasil di dist/
 ```
 
-## Peta folder
+## Prinsip folder
 
-Cari fitur berdasarkan nama halaman. Satu halaman = satu file di `src/pages`.
+Folder disusun **per fitur**. Semua yang dipakai satu halaman (halaman, komponen khususnya, teks/konten, dan gambar) ada dalam satu folder di `src/features/`. Yang dipakai banyak halaman ada di `src/shared/`. Import memakai alias `@` yang menunjuk ke `src`, contoh: `@/shared/ui/BaseButton.vue`.
+
+## Peta folder
 
 ```
 raven-web/
-├─ index.html                 judul tab dan favicon
-├─ vercel.json                setting deploy (SPA rewrite)
-├─ public/                    favicon dan ikon (disajikan apa adanya)
+├─ index.html                  cangkang Vite: judul tab, favicon, satu elemen root
+├─ vercel.json                 setting deploy (SPA rewrite)
+├─ vite.config.js              plugin Vue dan Tailwind, alias "@" ke src
+├─ public/                     favicon dan ikon (disajikan apa adanya)
 └─ src/
-   ├─ main.js                 titik masuk aplikasi
-   ├─ App.vue                 kerangka: navbar, isi halaman, footer
-   ├─ router/index.js         daftar URL dan halaman
-   ├─ styles/main.css         warna dan font (design tokens)
-   ├─ composables/            useLenis.js (smooth scroll ala lenis.dev), useReveal.js (animasi muncul), useParallax.js (efek geser), useLang.js (bahasa ID/EN)
-   ├─ data/                   ISI KONTEN: ubah teks di sini, bukan di komponen
-   │  ├─ site.js              nama, tagline, email, menu
-   │  ├─ team.js              anggota tim, role, specialties, dan link (LinkedIn, portfolio)
-   │  ├─ home.js              teks beranda (alasan memilih Raven)
-   │  ├─ services.js          layanan, cara kerja, target klien
-   │  ├─ projects.js          karya (kartu /work dan isi halaman detail)
-   │  └─ achievements.js      penghargaan
-   ├─ pages/                  SATU FILE PER HALAMAN
-   │  ├─ HomePage.vue         /
-   │  ├─ ServicesPage.vue     /services
-   │  ├─ WorkPage.vue         /work
-   │  ├─ ProjectDetailPage.vue /work/:slug (detail satu proyek)
-   │  ├─ TeamPage.vue         /team (anggota dan specialties)
-   │  ├─ AboutPage.vue        /about (tentang Raven sebagai perusahaan)
-   │  ├─ AchievementsPage.vue /achievements
-   │  └─ ContactPage.vue      /contact
-   ├─ components/
-   │  ├─ layout/              AppNavbar, AppFooter, ScrollProgress
-   │  ├─ ui/                  BaseButton, BaseWordmark (logo teks), Eyebrow (label bergaris), PageHero, LangSwitch (tombol ID/EN), SocialLink (link berikon)
-   │  └─ sections/
-   │     ├─ home/             bagian khusus Home (Hero, StatsRow, ServicesWorks, ProjectsArc = roda karya melingkar (tarik atau geser kiri kanan untuk memutar), WhyRaven, TeamTeaser)
-   │     └─ shared/           dipakai banyak halaman (CtaBand, ProcessSteps)
-   └─ assets/images/          team, work, home (ilustrasi gedung hero)
+   ├─ main.js                  titik masuk aplikasi
+   ├─ App.vue                  kerangka: navbar, isi halaman, footer
+   ├─ router/index.js          daftar URL dan halaman
+   ├─ styles/main.css          warna, font, dan scrollbar (design tokens)
+   │
+   ├─ features/                SATU FOLDER PER FITUR / HALAMAN
+   │  ├─ home/                 URL /
+   │  │  ├─ HomePage.vue
+   │  │  ├─ home.data.js       teks "kenapa Raven"
+   │  │  ├─ components/        HeroSection, StatsRow, ServicesWorks, ProjectsArc (roda karya), WhyRaven, TeamTeaser
+   │  │  └─ images/            ilustrasi gedung hero
+   │  ├─ services/             URL /services
+   │  │  ├─ ServicesPage.vue
+   │  │  └─ services.data.js   layanan, cara kerja, target klien
+   │  ├─ work/                 URL /work dan /work/:slug
+   │  │  ├─ WorkPage.vue       daftar karya
+   │  │  ├─ ProjectDetailPage.vue  detail satu proyek
+   │  │  ├─ projects.data.js   semua karya (teks, peran anggota, tautan)
+   │  │  └─ images/<slug>/     screenshot tiap proyek
+   │  ├─ team/                 URL /team
+   │  │  ├─ TeamPage.vue
+   │  │  ├─ team.data.js       anggota, role, specialties, LinkedIn, portfolio
+   │  │  └─ images/            foto anggota
+   │  ├─ about/                URL /about
+   │  │  └─ AboutPage.vue
+   │  ├─ achievements/         URL /achievements
+   │  │  ├─ AchievementsPage.vue
+   │  │  └─ achievements.data.js   penghargaan
+   │  └─ contact/              URL /contact
+   │     └─ ContactPage.vue
+   │
+   └─ shared/                  DIPAKAI BANYAK HALAMAN
+      ├─ layout/               AppNavbar, AppFooter, ScrollProgress
+      ├─ ui/                   BaseButton, BaseWordmark (logo teks), Eyebrow (label bergaris), PageHero, LangSwitch (tombol ID/EN), SocialLink (link berikon)
+      ├─ sections/             CtaBand, ProcessSteps
+      ├─ composables/          useLang (bahasa ID/EN), useLenis (smooth scroll), useReveal (animasi muncul), useParallax (efek geser)
+      └─ data/site.data.js     nama, tagline, email, menu navigasi
 ```
+
+## Cari berdasarkan halaman
+
+| Halaman | URL | Buka folder | Teks / konten |
+|---|---|---|---|
+| Beranda | `/` | `features/home/` | `home.data.js`, plus `services.data.js` dan `projects.data.js` |
+| Layanan | `/services` | `features/services/` | `services.data.js` |
+| Karya | `/work` | `features/work/` | `projects.data.js` |
+| Detail karya | `/work/:slug` | `features/work/ProjectDetailPage.vue` | `projects.data.js` |
+| Tim | `/team` | `features/team/` | `team.data.js` |
+| Tentang | `/about` | `features/about/` | langsung di `AboutPage.vue` |
+| Penghargaan | `/achievements` | `features/achievements/` | `achievements.data.js` |
+| Kontak | `/contact` | `features/contact/` | `shared/data/site.data.js` |
 
 ## Cara menemukan sesuatu
 
 | Yang dicari | Buka |
 |---|---|
-| Teks / konten | `src/data/*.js` |
-| Pembagian peran anggota per proyek ("Siapa mengerjakan apa") | `src/data/projects.js` (array `contributions`) |
-| Role, specialties, LinkedIn, dan link portfolio anggota | `src/data/team.js` (array `links`) |
-| Terjemahan teks (ID/EN) | Di data: `L('indonesia', 'english')`. Di template: `$t('indonesia', 'english')` |
-| Screenshot proyek | `src/assets/images/work/<slug>/` |
-| Tautan kode GitHub proyek (tombol "Lihat kode di GitHub") | `src/data/projects.js` (field `repoUrl`; `liveUrl` boleh kosong, tombol demo otomatis hilang) |
-| Scrollbar khusus (warna thumb dan jalur) | `src/styles/main.css` (blok `::-webkit-scrollbar`) |
-| Daftar karya saat ini | PHARVIA, AMANIN, BRREAD!, CATCH & CLASH, AETHER, PASARAKAR, RAVEN WEBSITE |
-| Tampilan satu halaman | `src/pages/<Nama>Page.vue` |
-| Hero di Home | `src/components/sections/home/HeroSection.vue` |
-| Smooth scroll (Lenis) | `src/composables/useLenis.js` |
-| Navbar / footer | `src/components/layout/` |
-| Warna dan font | `src/styles/main.css` (blok `@theme`) |
+| Teks atau konten | file `*.data.js` di folder fiturnya |
+| Pembagian peran anggota per proyek ("Siapa mengerjakan apa") | `features/work/projects.data.js` (array `contributions`) |
+| Tautan kode GitHub proyek | `features/work/projects.data.js` (field `repoUrl`; `liveUrl` boleh kosong) |
+| Role, specialties, LinkedIn, dan link portfolio anggota | `features/team/team.data.js` (array `links`) |
+| Roda karya melingkar di Home | `features/home/components/ProjectsArc.vue` |
+| Menu navigasi, nama, email | `shared/data/site.data.js` |
+| Tombol, label, logo teks | `shared/ui/` |
+| Navbar dan footer | `shared/layout/` |
+| Ganti bahasa ID/EN | `shared/composables/useLang.js` dan `shared/ui/LangSwitch.vue` |
+| Warna, font, scrollbar | `styles/main.css` |
+| Daftar URL | `router/index.js` |
+| Screenshot proyek | `features/work/images/<slug>/` |
+| Foto anggota | `features/team/images/` |
 
 ## Bahasa (ID/EN)
 
-Pilihan bahasa disimpan di browser dan dipasang ke `<html lang>`. Teks yang punya dua bahasa ditulis `L('indonesia', 'english')` di file `src/data/*.js`, atau `$t('indonesia', 'english')` langsung di template. Di versi Indonesia, istilah teknis yang umum dipakai dalam bahasa Inggris (misalnya sprint, deployment, prototype, backend) sengaja tidak diterjemahkan.
+Teks data memakai `L('indonesia', 'english')`, dan di template dipanggil `$t('indonesia', 'english')`. Istilah teknis yang lazim dalam bahasa Inggris tetap dipertahankan di versi Indonesia.
 
-## Deploy ke Vercel
+## Deploy
 
-Di Vercel: Settings > General > Root Directory isi `raven-web`, Framework Preset `Vite`.
-Build command `npm run build`, output `dist`.
+Situs dihosting di Vercel dari folder `raven-web`:
+
+```bash
+cd raven-web
+npx vercel --prod
+```
