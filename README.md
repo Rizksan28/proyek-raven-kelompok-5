@@ -1,118 +1,26 @@
 <div align="center">
 
-<img src="assets/readme/hero.svg?v=3" width="100%" alt="Raven Project, Website Portofolio Kelompok 5" />
+<img src="docs/readme/hero.svg" width="100%" alt="raven. Agency digital untuk perusahaan" />
 
 <br/>
 
-<a href="https://websiteportofoliokelompok5.vercel.app/"><img src="https://img.shields.io/badge/LIVE_REFERENCE-websiteportofoliokelompok5-d21f27?style=for-the-badge&labelColor=0b0708" alt="Live reference" /></a>
-<a href="https://vassellenhaatthayya.atlassian.net/jira/software/projects/RVN/boards/3/backlog"><img src="https://img.shields.io/badge/BOARD-JIRA_RVN-b58b62?style=for-the-badge&logo=jira&logoColor=f2e9e2&labelColor=0b0708" alt="Jira board" /></a>
-<img src="https://img.shields.io/badge/PERIODE-5--26_NOV_2026-a30e16?style=for-the-badge&labelColor=0b0708" alt="Periode" />
-
-<img src="https://img.shields.io/badge/PROTOTYPE_SAAT_INI-HTML_·_CSS_·_JS-0b0708?style=for-the-badge&logo=html5&logoColor=d21f27" alt="Prototype saat ini: HTML, CSS, JS" />
-<img src="https://img.shields.io/badge/MIGRASI_KE-React.js_+_Tailwind-0b0708?style=for-the-badge&logo=react&logoColor=b58b62" alt="Migrasi ke React.js dan Tailwind CSS" />
-<img src="https://img.shields.io/badge/Git_LFS-0b0708?style=for-the-badge&logo=git&logoColor=b58b62" alt="Git LFS" />
+<a href="https://raven-incorporate.vercel.app"><img src="https://img.shields.io/badge/LIVE-raven--incorporate.vercel.app-0a2fd0?style=for-the-badge&labelColor=0a0a0f" alt="Situs live" /></a>
+<a href="https://vassellenhaatthayya.atlassian.net/jira/software/projects/RVN/boards/3/backlog"><img src="https://img.shields.io/badge/BOARD-JIRA_RVN-0a0a0f?style=for-the-badge&logo=jira&logoColor=8fa3ff" alt="Jira board RVN" /></a>
+<img src="https://img.shields.io/badge/PERIODE-5--26_NOV_2026-0a0a0f?style=for-the-badge" alt="Periode 5 sampai 26 November 2026" />
 
 <br/>
 
-**[Brief](#brief)** &nbsp;·&nbsp; **[Requirements](#requirements)** &nbsp;·&nbsp; **[Tim](#tim)** &nbsp;·&nbsp; **[Milestone](#milestone)** &nbsp;·&nbsp; **[Jadwal](#jadwal)** &nbsp;·&nbsp; **[Alur Kerja](#alur-kerja)** &nbsp;·&nbsp; **[Quick Start](#quick-start)**
-
-<br/>
-
-<img src="assets/readme/stats.svg?v=3" width="100%" alt="05 halaman, 04 anggota, 03 sprint, 20 responden SUS, target skor SUS 68" />
+**[Tentang](#tentang)** &nbsp;·&nbsp; **[Karya](#karya)** &nbsp;·&nbsp; **[Jalankan](#jalankan)** &nbsp;·&nbsp; **[Brief](#brief)** &nbsp;·&nbsp; **[Requirements](#requirements)** &nbsp;·&nbsp; **[Tim](#tim)** &nbsp;·&nbsp; **[Sprint](#sprint)** &nbsp;·&nbsp; **[Alur kerja](#alur-kerja)**
 
 </div>
 
-> **Raven Project** adalah Tugas Besar Pengembangan UI (MK UI Lanjut) Kelompok 5. Periode pengerjaan **5 - 26 November 2026**.
-> Project Manager: **Evan**. Tools: **GitHub Project**.
+<br/>
 
-<img src="assets/readme/divider.svg?v=3" width="100%" alt="" />
+## Tentang
 
-<a id="brief"></a>
+**Raven** adalah agency digital buatan Kelompok 5 untuk Tugas Besar Pengembangan UI (MK UI Lanjut). Raven melayani perusahaan yang butuh website, platform, atau produk digital. Raven adalah vendornya, bukan Kelompok 5 sebagai perorangan.
 
-<img src="assets/readme/brief.svg?v=3" width="100%" alt="Project Brief: Goal, Users, Kebutuhan, Luaran, Indikator keberhasilan, Scope" />
-
-<img src="assets/readme/divider.svg?v=3" width="100%" alt="" />
-
-<a id="requirements"></a>
-
-<img src="assets/readme/requirements.svg?v=3" width="100%" alt="Functional dan Non-Functional Requirements beserta kriteria penerimaan" />
-
-<img src="assets/readme/divider.svg?v=3" width="100%" alt="" />
-
-<a id="tim"></a>
-
-<img src="assets/readme/team.svg?v=3" width="100%" alt="Tim: Evan (Project Manager), Rizky, Vassell, dan Raka (PIC UI dan prototype)" />
-
-<img src="assets/readme/divider.svg?v=3" width="100%" alt="" />
-
-<a id="milestone"></a>
-
-<img src="assets/readme/milestone.svg?v=3" width="100%" alt="Milestone dan sprint goal: Sprint 1, Sprint 2, Sprint 3" />
-
-<sub>Status sprint pada visual di atas: per 16 November 2026.</sub>
-
-<img src="assets/readme/divider.svg?v=3" width="100%" alt="" />
-
-<a id="jadwal"></a>
-
-<img src="assets/readme/schedule.svg?v=3" width="100%" alt="Jadwal koordinasi November 2026" />
-
-<img src="assets/readme/divider.svg?v=3" width="100%" alt="" />
-
-<a id="alur-kerja"></a>
-
-<img src="assets/readme/workflow.svg?v=3" width="100%" alt="Alur kerja: Issue, Branch, Pull Request, Review dan Merge; arti status; fields dan views" />
-
-<img src="assets/readme/divider.svg?v=3" width="100%" alt="" />
-
-<a id="quick-start"></a>
-
-## ⚡ Quick Start
-
-Prototype saat ini dibuat dengan HTML + CSS + JS (tanpa build) dan bersifat sementara. Rencana berikutnya, project dimigrasi ke **React.js + Tailwind CSS**; bagian ini akan diperbarui setelah migrasi. Gambar disimpan dengan **Git LFS**, jadi pastikan `git lfs` terpasang sebelum clone.
-
-```bash
-git clone https://github.com/Rizksan28/proyek-raven-kelompok-5.git
-cd proyek-raven-kelompok-5
-git lfs install
-
-# kerjakan dari Fitur-Project, bukan main
-git fetch --all
-git checkout Fitur-Project
-git pull
-git lfs pull
-
-# jalankan dari root repo (path aset root-absolut, jangan buka lewat file://)
-npx serve -l 3000
-```
-
-Buka `http://localhost:3000`. Kalau gambar tampil kosong atau rusak, jalankan `git lfs pull` sekali lagi. Setelah migrasi ke React.js + Tailwind CSS, perintah menjalankan project akan berganti sesuai tooling baru.
-
-### 🌿 Aturan branch
-
-| ✅ Lakukan | ❌ Jangan |
-|---|---|
-| Buat branch kerja dari `Fitur-Project`, satu branch per issue (contoh: `fitur/about-us`) | Coding atau commit langsung ke `main` |
-| Buka pull request dengan base **`Fitur-Project`** | Commit langsung ke `Fitur-Project` |
-| Minta review anggota lain sebelum merge | Mengubah branch milik anggota lain |
-| `git fetch --all` dan `git pull` sebelum mulai dan sebelum push | `push --force` atau `reset --hard` di branch bersama |
-
-### 🎨 Design tokens
-
-| Token | Nilai | Pemakaian |
-|---|---|---|
-| `--ink` | `#0b0708` | Latar utama |
-| `--burgundy` | `#19090b` | Panel dan kartu |
-| `--red` / `--bright-red` | `#a30e16` / `#d21f27` | Aksen, tombol, garis aktif |
-| `--gold` | `#b58b62` | Eyebrow, label, garis tipis |
-| `--ivory` / `--muted` | `#f2e9e2` / `#c8b6ad` | Teks utama / teks sekunder |
-| Font | Bebas Neue · Cormorant Garamond · Manrope | Judul · aksen italic · teks isi |
-
-> Token di atas milik situs lama (tema gelap). Situs agency baru memakai tema terang polos dengan satu aksen biru, token-nya ada di `raven-web/src/styles/main.css`.
-
-### 🚀 Arah baru: Raven sebagai agency digital
-
-Berdasarkan revisi dosen, Raven diposisikan sebagai agency yang melayani perusahaan yang butuh website, platform, atau produk digital. Raven adalah vendornya, bukan Kelompok 5 sebagai perorangan.
+Project ini berawal dari website portofolio kelompok, lalu diarahkan ulang menjadi website agency berdasarkan revisi dosen. Situs lengkapnya ada di folder [`raven-web/`](raven-web/) dan sudah online di **[raven-incorporate.vercel.app](https://raven-incorporate.vercel.app)** dalam dua bahasa (Indonesia dan Inggris).
 
 | Anggota | Jabatan | Peran di agency |
 |---|---|---|
@@ -121,21 +29,145 @@ Berdasarkan revisi dosen, Raven diposisikan sebagai agency yang melayani perusah
 | Vassell | COO | Cloud Engineer dan UI/UX Designer |
 | Raka | CFO | Quality Assurance dan Front-end Developer |
 
-Situs baru dibangun dengan Vue 3, Vite, dan Tailwind CSS di folder [`raven-web/`](raven-web/). Peta folder dan cara menemukan fitur ada di [`raven-web/README.md`](raven-web/README.md).
+## Karya
+
+Setiap karya punya halaman detail di situs, lengkap dengan pembagian peran anggota.
+
+| Proyek | Bidang | Ringkas |
+|---|---|---|
+| PHARVIA | HealthTech | Pengembalian dan penelusuran obat tak terpakai. Juara 1 Business Model Canvas Competition, USK Pharmacy Fair 2026 |
+| AMANIN | AI dan keamanan digital | Asisten pengecek penipuan digital. Juara 2 Business Proposal Competition, RISE 2026 |
+| BRREAD! | Food and Retail | Toko es krim sandwich dengan builder 3D dan portal staf |
+| CATCH & CLASH | Gaming | Game mancing Roblox dengan minigame yang dihitung server |
+| AETHER | Wellness Tech | Aplikasi pendamping perhiasan pintar berbasis aroma terapi |
+| PASARAKAR | AgriTech | Order kolektif, prediksi harga, dan akses kredit untuk petani |
+| RAVEN WEBSITE | Company Website | Situs agency ini sendiri |
+
+## Jalankan
+
+Situs dibangun dengan **Vue 3, Vite, dan Tailwind CSS v4**. Gambar disimpan dengan **Git LFS**, jadi pasang `git lfs` sebelum clone.
 
 ```bash
+git clone https://github.com/Rizksan28/proyek-raven-kelompok-5.git
+cd proyek-raven-kelompok-5
+git lfs install
+git lfs pull
+
 cd raven-web
 npm install
-npm run dev
+npm run dev      # http://localhost:5173
+npm run build    # hasil di raven-web/dist
 ```
 
+Kalau gambar tampil kosong atau rusak, jalankan `git lfs pull` sekali lagi. Peta folder dan cara menemukan fitur ada di [`raven-web/README.md`](raven-web/README.md). Deploy dilakukan dari folder `raven-web` dengan `npx vercel --prod`.
 
-<br/>
+### Aturan branch
 
-<div align="center">
+| Lakukan | Jangan |
+|---|---|
+| Buat branch kerja dari `Fitur-Project`, satu branch per issue (contoh: `fitur/about-us`) | Coding atau commit langsung ke `main` |
+| Buka pull request dengan base `Fitur-Project` | Commit langsung ke `Fitur-Project` |
+| Minta review anggota lain sebelum merge | Mengubah branch milik anggota lain |
+| `git fetch --all` dan `git pull` sebelum mulai dan sebelum push | `push --force` atau `reset --hard` di branch bersama |
 
-<img src="assets/readme/footer.svg?v=3" width="100%" alt="Forged by four, flown as one raven. Kelompok 5" />
+### Design tokens
 
-<sub>Visual README dibuat sebagai SVG beranimasi di <code>assets/readme/</code>. Animasi berhenti otomatis bila perangkat memakai pengaturan <i>reduce motion</i>.</sub>
+| Token | Nilai | Pemakaian |
+|---|---|---|
+| `paper` | `#faf8f5` | Latar halaman |
+| `ink` | `#0a0a0f` | Teks utama dan tombol gelap |
+| `muted` | `#55555e` | Teks sekunder |
+| `line` / `soft` | `#e5e1d9` / `#f2efe9` | Garis tipis / panel lembut |
+| `brand` | `#0a2fd0` | Satu-satunya aksen: tombol, tautan, penanda aktif |
+| `navy` | `#07124a` | Latar gelap (roda karya, footer) |
+| Font | Plus Jakarta Sans ExtraBold | Judul dan teks isi |
 
-</div>
+Semua token ada di `raven-web/src/styles/main.css`.
+
+---
+
+## Brief
+
+Hasil diskusi tim tentang goal, users, kebutuhan, luaran, indikator, dan scope pada tahap awal project.
+
+| | |
+|---|---|
+| **Goal** | Membantu pengunjung mengenali Kelompok 5 beserta karya, anggota, dan pencapaiannya melalui website. |
+| **Users** | Dosen, calon pemberi kerja atau klien, dan pengunjung umum yang ingin menilai kemampuan tim. |
+| **Kebutuhan** | Memahami profil tim dan anggota, melihat bukti karya beserta kontribusi, dan menemukan pencapaian dengan mudah. |
+| **Luaran** | Website lima halaman (Homepage, Projects, Team, Achievements, About), responsif, konsisten secara visual, dan telah diuji dengan SUS. |
+| **Indikator** | Semua anggota punya profil, setiap project menjelaskan kontribusi, semua halaman dapat dinavigasi, dan skor SUS rata-rata mencapai target NFR-03. |
+| **Dikerjakan** | Desain UI, prototype, uji SUS, dan perbaikan. |
+| **Tidak dikerjakan** | Transaksi atau fitur di luar lima halaman utama. |
+
+## Requirements
+
+Setiap requirement punya kriteria penerimaan yang bisa diperiksa saat review.
+
+**Functional**
+
+| ID | Requirement | Kriteria penerimaan |
+|---|---|---|
+| FR-01 | Pengunjung dapat melihat ringkasan tim dan berpindah ke halaman lain dari Homepage. | Ringkasan tim tampil, navigasi ke Projects, Team, Achievements, dan About berfungsi. |
+| FR-02 | Pengunjung dapat melihat daftar project dan membukanya. | Tiap project memuat judul, deskripsi, dan kontribusi, klik project membuka detail yang benar. |
+| FR-03 | Pengunjung dapat melihat profil setiap anggota. | Setiap anggota punya nama, kompetensi, dan ringkasan profil. |
+| FR-04 | Pengunjung dapat melihat pencapaian tim. | Tiap pencapaian memuat judul, tahun, dan deskripsi. |
+| FR-05 | Pengunjung dapat memahami latar belakang dan tujuan tim di About. | Halaman memuat tujuan dan latar belakang tim. |
+
+**Non-functional**
+
+| ID | Requirement | Kriteria penerimaan |
+|---|---|---|
+| NFR-01 | Layout tetap dapat digunakan pada layar kecil dan besar. | Konten utama tidak terpotong dan tidak ada horizontal overflow. |
+| NFR-02 | Tampilan konsisten antarhalaman. | Warna, tipografi, dan komponen mengikuti style dasar yang sama. |
+| NFR-03 | Prototype mudah digunakan. | Skor SUS rata-rata minimal 68 dari 20 responden. |
+
+## Tim
+
+Satu orang boleh memegang beberapa tanggung jawab, dan semua anggota tetap berkontribusi pada produk.
+
+| Anggota | Peran | Tanggung jawab |
+|---|---|---|
+| **Evan** (Evan Octavianus Haryo Handoko) | Project Manager | Arah produk dan prioritas, koordinasi dan tindak lanjut hambatan, GitHub Project, README, meeting dan notulen, status update, rekap SUS, laporan, menguji 5 responden |
+| **Rizky** (Rizky Sandi Pratama) | PIC UI dan prototype | Homepage, Projects dan Project Detail, UI, prototype, dan perbaikan, menjaga konsistensi UI dan konten |
+| **Vassell** (Vassell Enha Atthayya) | PIC UI dan prototype | Team dan Member Profile, Achievements, UI, prototype, dan perbaikan, integrasi dan pemeriksaan pull request |
+| **Raka** (Raka Rahmatullah Firdaus) | PIC UI dan prototype | Achievements, About Us, UI, prototype, dan perbaikan |
+
+## Sprint
+
+Periode pengerjaan 5 sampai 26 November 2026, tiga sprint.
+
+| Sprint | Tanggal | Sprint goal | Milestone |
+|---|---|---|---|
+| 1 | 5-12 Nov | Desain UI seluruh halaman selesai dan tervalidasi. | M1: struktur utama dan alur halaman tervalidasi (due 12 Nov) |
+| 2 | 13-18 Nov | Prototype seluruh halaman dapat dinavigasi dan telah diuji SUS oleh 20 responden. | M2: fitur dan konten utama terintegrasi (due 18 Nov) |
+| 3 | 19-26 Nov | Migrasi ke Vue + Tailwind, temuan SUS diperbaiki, dan siap dipresentasikan. | M3: migrasi, evaluasi, dan persiapan presentasi (due 26 Nov) |
+
+Review dilakukan di weekly meeting tiap sprint (Kamis 12, 19, dan 26 November), lalu retrospective dan planning sprint berikutnya.
+
+**Jadwal koordinasi**
+
+| Kegiatan | Kapan | Isi |
+|---|---|---|
+| Check-in singkat via chat | Minimal 2 kali seminggu | Progress, rencana terdekat, dan hambatan |
+| Weekly meeting | Kamis 12, 19, 26 Nov | Validasi hasil, review, dan tindak lanjut, 60 sampai 90 menit dengan calendar event |
+| Review, retrospective, planning | Akhir tiap sprint | Periksa hasil, evaluasi cara kerja, rencanakan sprint berikutnya |
+| Status update | Mingguan (#1 18 Nov, #2 25 Nov) | Tanggal dan anggota hadir, progress, planning, problem, keputusan dan target waktunya |
+
+## Alur kerja
+
+`Issue` → `Branch` → `Pull Request` → `Review dan merge`
+
+1. **Issue.** Catat pekerjaan sebagai issue lengkap dengan assignee, priority, size, iteration, dan status.
+2. **Branch.** Buat branch dari issue, lalu kerjakan perubahan.
+3. **Pull request.** Tulis apa yang berubah, issue terkait, dan cara memeriksanya.
+4. **Review dan merge.** Anggota lain melakukan review, lalu merge. Membuka pull request belum berarti task selesai.
+
+| Status | Arti |
+|---|---|
+| Todo | Direncanakan, belum dikerjakan |
+| In Progress | Sedang dikerjakan |
+| In Review | Hasil tersedia dan menunggu pemeriksaan |
+| Done | Kriteria penerimaan terpenuhi dan hasil telah diperiksa, perubahan kode terintegrasi jika relevan |
+
+Field di board Jira RVN: Status, Assignees, Priority (High, Medium, Low), Size (S, M, L), Story Points (Fibonacci), dan Iteration (Sprint 1 sampai 3). View: Backlog (table) dan Current Sprint (board).
