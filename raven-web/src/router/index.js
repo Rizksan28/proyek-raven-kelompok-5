@@ -18,7 +18,6 @@ const routes = [
   },
   { path: '/team', name: 'team', component: () => import('@/features/team/TeamPage.vue'), meta: { title: 'Team' } },
   { path: '/about', name: 'about', component: () => import('@/features/about/AboutPage.vue'), meta: { title: 'About' } },
-  { path: '/achievements', name: 'achievements', component: () => import('@/features/achievements/AchievementsPage.vue'), meta: { title: 'Achievements' } },
   { path: '/contact', name: 'contact', component: () => import('@/features/contact/ContactPage.vue'), meta: { title: 'Contact' } },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ]

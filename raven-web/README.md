@@ -49,9 +49,6 @@ raven-web/
    │  │  └─ images/            foto anggota
    │  ├─ about/                URL /about
    │  │  └─ AboutPage.vue
-   │  ├─ achievements/         URL /achievements
-   │  │  ├─ AchievementsPage.vue
-   │  │  └─ achievements.data.js   penghargaan
    │  └─ contact/              URL /contact
    │     └─ ContactPage.vue
    │
@@ -76,7 +73,6 @@ Tombol "Mode Belajar" di navbar menyalakan garis putus pada setiap komponen. Ara
 | Detail karya | `/work/:slug` | `features/work/ProjectDetailPage.vue` | `projects.data.js` |
 | Tim | `/team` | `features/team/` | `team.data.js` |
 | Tentang | `/about` | `features/about/` | langsung di `AboutPage.vue` |
-| Penghargaan | `/achievements` | `features/achievements/` | `achievements.data.js` |
 | Kontak | `/contact` | `features/contact/` | `shared/data/site.data.js` |
 
 ## Cara menemukan sesuatu

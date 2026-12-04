@@ -6,13 +6,13 @@ import BaseButton from '@/shared/ui/BaseButton.vue'
 import CtaBand from '@/shared/sections/CtaBand.vue'
 import { site } from '@/shared/data/site.data.js'
 import { services } from '@/features/services/services.data.js'
-import { achievements } from '@/features/achievements/achievements.data.js'
+import { projects } from '@/features/work/projects.data.js'
 import { L } from '@/shared/composables/useLang.js'
 
 const facts = [
   { value: '4', label: L('Spesialis dalam satu tim', 'Specialists in one team') },
   { value: String(services.length), label: L('Layanan inti', 'Core services') },
-  { value: String(achievements.length), label: L('Penghargaan kompetisi', 'Competition awards') },
+  { value: String(projects.length), label: L('Karya terpilih', 'Selected works') },
 ]
 const principles = [
   { title: L('Jelas sebelum cepat', 'Clear before fast'), text: L('Scope disepakati dulu supaya tidak ada pekerjaan ulang.', 'Scope is agreed first so there is no rework.') },

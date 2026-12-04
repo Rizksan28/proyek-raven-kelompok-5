@@ -92,13 +92,13 @@ Hasil diskusi tim tentang goal, users, kebutuhan, luaran, indikator, dan scope p
 
 | | |
 |---|---|
-| **Goal** | Membantu pengunjung mengenali Kelompok 5 beserta karya, anggota, dan pencapaiannya melalui website. |
-| **Users** | Dosen, calon pemberi kerja atau klien, dan pengunjung umum yang ingin menilai kemampuan tim. |
-| **Kebutuhan** | Memahami profil tim dan anggota, melihat bukti karya beserta kontribusi, dan menemukan pencapaian dengan mudah. |
-| **Luaran** | Website lima halaman (Homepage, Projects, Team, Achievements, About), responsif, konsisten secara visual, dan telah diuji dengan SUS. |
-| **Indikator** | Semua anggota punya profil, setiap project menjelaskan kontribusi, semua halaman dapat dinavigasi, dan skor SUS rata-rata mencapai target NFR-03. |
-| **Dikerjakan** | Desain UI, prototype, uji SUS, dan perbaikan. |
-| **Tidak dikerjakan** | Transaksi atau fitur di luar lima halaman utama. |
+| **Goal** | Membantu perusahaan mengenali Raven sebagai agency digital beserta layanan, karya, dan timnya melalui website. |
+| **Users** | Perusahaan yang butuh website, platform, atau desain UI/UX, serta dosen yang menilai hasil tugas. |
+| **Kebutuhan** | Memahami layanan Raven, melihat bukti karya beserta kontribusi tiap anggota, dan mengenal peran anggota di agency. |
+| **Luaran** | Website agency dua bahasa (Home, Work, Services, Team, About, Contact), responsif, konsisten secara visual, dan diuji dengan kuesioner kelayakan fitur web. |
+| **Indikator** | Semua anggota punya profil, setiap project menjelaskan kontribusi, semua halaman dapat dinavigasi, dan hasil kuesioner kelayakan mencapai target NFR-03. |
+| **Dikerjakan** | Desain UI, prototype, migrasi ke Vue, uji kelayakan, dan perbaikan. |
+| **Tidak dikerjakan** | Transaksi atau fitur di luar halaman utama agency. |
 
 ## Requirements
 
@@ -108,11 +108,11 @@ Setiap requirement punya kriteria penerimaan yang bisa diperiksa saat review.
 
 | ID | Requirement | Kriteria penerimaan |
 |---|---|---|
-| FR-01 | Pengunjung dapat melihat ringkasan tim dan berpindah ke halaman lain dari Homepage. | Ringkasan tim tampil, navigasi ke Projects, Team, Achievements, dan About berfungsi. |
+| FR-01 | Pengunjung dapat melihat ringkasan tim dan berpindah ke halaman lain dari Homepage. | Ringkasan tim tampil, navigasi ke Work, Services, Team, About, dan Contact berfungsi. |
 | FR-02 | Pengunjung dapat melihat daftar project dan membukanya. | Tiap project memuat judul, deskripsi, dan kontribusi, klik project membuka detail yang benar. |
 | FR-03 | Pengunjung dapat melihat profil setiap anggota. | Setiap anggota punya nama, kompetensi, dan ringkasan profil. |
-| FR-04 | Pengunjung dapat melihat pencapaian tim. | Tiap pencapaian memuat judul, tahun, dan deskripsi. |
-| FR-05 | Pengunjung dapat memahami latar belakang dan tujuan tim di About. | Halaman memuat tujuan dan latar belakang tim. |
+| FR-04 | Pengunjung dapat melihat layanan Raven dan menghubungi tim. | Layanan tampil lengkap dan form kontak berfungsi. |
+| FR-05 | Pengunjung dapat memahami latar belakang dan tujuan tim di About. | Halaman memuat profil perusahaan dan prinsip kerja. |
 
 **Non-functional**
 
@@ -120,7 +120,7 @@ Setiap requirement punya kriteria penerimaan yang bisa diperiksa saat review.
 |---|---|---|
 | NFR-01 | Layout tetap dapat digunakan pada layar kecil dan besar. | Konten utama tidak terpotong dan tidak ada horizontal overflow. |
 | NFR-02 | Tampilan konsisten antarhalaman. | Warna, tipografi, dan komponen mengikuti style dasar yang sama. |
-| NFR-03 | Prototype mudah digunakan. | Skor SUS rata-rata minimal 68 dari 20 responden. |
+| NFR-03 | Website mudah digunakan. | Hasil kuesioner kelayakan memenuhi target dari 20 responden. |
 
 ## Tim
 
@@ -130,8 +130,8 @@ Satu orang boleh memegang beberapa tanggung jawab, dan semua anggota tetap berko
 |---|---|---|
 | **Evan** (Evan Octavianus Haryo Handoko) | Project Manager | Arah produk dan prioritas, koordinasi dan tindak lanjut hambatan, GitHub Project, README, meeting dan notulen, status update, rekap SUS, laporan, menguji 5 responden |
 | **Rizky** (Rizky Sandi Pratama) | PIC UI dan prototype | Homepage, Projects dan Project Detail, UI, prototype, dan perbaikan, menjaga konsistensi UI dan konten |
-| **Vassell** (Vassell Enha Atthayya) | PIC UI dan prototype | Team dan Member Profile, Achievements, UI, prototype, dan perbaikan, integrasi dan pemeriksaan pull request |
-| **Raka** (Raka Rahmatullah Firdaus) | PIC UI dan prototype | Achievements, About Us, UI, prototype, dan perbaikan |
+| **Vassell** (Vassell Enha Atthayya) | PIC UI dan prototype | Team dan Member Profile, UI, prototype, dan perbaikan, integrasi dan pemeriksaan pull request |
+| **Raka** (Raka Rahmatullah Firdaus) | PIC UI dan prototype | About Us, UI, prototype, dan perbaikan |
 
 ## Sprint
 
