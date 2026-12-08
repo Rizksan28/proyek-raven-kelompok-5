@@ -1,4 +1,5 @@
-// Anggota tim dan perannya di agency. Foto ada di src/features/team/images.
+// Anggota tim dan perannya di agency (data bawaan). Foto ada di src/features/team/images.
+// Saat aplikasi jalan, data dibaca lewat useContent.js supaya bisa diubah dari /admin.
 // links: type 'linkedin' atau 'portfolio'. Tambah objek baru untuk link lain.
 import { L } from '@/shared/composables/useLang.js'
 import raka from '@/features/team/images/raka.webp'
@@ -6,7 +7,7 @@ import vassell from '@/features/team/images/vassell.webp'
 import evan from '@/features/team/images/evan.webp'
 import rizky from '@/features/team/images/rizky.webp'
 
-export const team = [
+export const defaultTeam = [
   {
     name: 'Rizky',
     specialties: [L('Requirement analysis', 'Requirement analysis'), L('User story dan scope', 'User stories and scope'), L('Pemetaan proses bisnis', 'Business process mapping'), L('Komunikasi stakeholder', 'Stakeholder communication')],

@@ -2,9 +2,11 @@
 // Roda karya melingkar: potongan lingkaran berisi proyek, diputar dengan tarik, geser, atau panah.
 import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
-import { projects } from '@/features/work/projects.data.js'
+import { content } from '@/shared/composables/useContent.js'
 
 const router = useRouter()
+// Jumlah karya dibaca saat roda dibuat. Perubahan dari admin terlihat saat beranda dibuka lagi.
+const projects = content.projects
 const n = projects.length
 const reps = Math.ceil(9 / n)
 const S = n * reps // jumlah potongan di roda (proyek diulang supaya roda penuh)

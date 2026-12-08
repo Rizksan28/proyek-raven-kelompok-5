@@ -59,7 +59,7 @@ npm run dev      # http://localhost:5173
 npm run build    # hasil di raven-web/dist
 ```
 
-Kalau gambar tampil kosong atau rusak, jalankan `git lfs pull` sekali lagi. Peta folder dan cara menemukan fitur ada di [`raven-web/README.md`](raven-web/README.md). Tombol "Mode Belajar" di navbar menampilkan tooltip konsep UI Lanjut di setiap komponen. Deploy dilakukan dari folder `raven-web` dengan `npx vercel --prod`.
+Kalau gambar tampil kosong atau rusak, jalankan `git lfs pull` sekali lagi. Peta folder dan cara menemukan fitur ada di [`raven-web/README.md`](raven-web/README.md). Tombol "Mode Belajar" di navbar menampilkan tooltip konsep UI Lanjut di setiap komponen. Halaman `/admin` (link kecil di footer) dipakai untuk menambah, mengubah, menghapus, dan mengurutkan karya, anggota tim, dan isi About tanpa menyentuh kode. Deploy dilakukan dari folder `raven-web` dengan `npx vercel --prod`.
 
 ### Aturan branch
 
@@ -113,6 +113,7 @@ Setiap requirement punya kriteria penerimaan yang bisa diperiksa saat review.
 | FR-03 | Pengunjung dapat melihat profil setiap anggota. | Setiap anggota punya nama, kompetensi, dan ringkasan profil. |
 | FR-04 | Pengunjung dapat melihat layanan Raven dan menghubungi tim. | Layanan tampil lengkap dan form kontak berfungsi. |
 | FR-05 | Pengunjung dapat memahami latar belakang dan tujuan tim di About. | Halaman memuat profil perusahaan dan prinsip kerja. |
+| FR-06 | Admin dapat mengelola karya, anggota tim, dan isi About lewat halaman `/admin`. | Tambah, ubah, hapus, dan urutkan langsung tampil di Work, detail karya, Team, dan About, tetap ada setelah refresh, serta bisa di-export, di-import, dan di-reset. |
 
 **Non-functional**
 
@@ -135,13 +136,14 @@ Satu orang boleh memegang beberapa tanggung jawab, dan semua anggota tetap berko
 
 ## Sprint
 
-Periode pengerjaan 5 sampai 26 November 2026, tiga sprint.
+Periode pengerjaan 5 November sampai 16 Desember 2026, empat sprint.
 
 | Sprint | Tanggal | Sprint goal | Milestone |
 |---|---|---|---|
 | 1 | 5-12 Nov | Desain UI seluruh halaman selesai dan tervalidasi. | M1: struktur utama dan alur halaman tervalidasi (due 12 Nov) |
 | 2 | 13-18 Nov | Prototype seluruh halaman dapat dinavigasi dan telah diuji SUS oleh 20 responden. | M2: fitur dan konten utama terintegrasi (due 18 Nov) |
 | 3 | 19-26 Nov | Migrasi ke Vue + Tailwind, temuan SUS diperbaiki, dan siap dipresentasikan. | M3: migrasi, evaluasi, dan persiapan presentasi (due 26 Nov) |
+| 4 | 9-16 Des | Data dan konten web agency rapi, modul admin selesai, evaluasi dan dokumentasi akhir siap. | M4: modul admin, kuesioner kelayakan, dan laporan akhir (due 16 Des) |
 
 Review dilakukan di weekly meeting tiap sprint (Kamis 12, 19, dan 26 November), lalu retrospective dan planning sprint berikutnya.
 

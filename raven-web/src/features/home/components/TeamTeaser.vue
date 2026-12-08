@@ -1,7 +1,9 @@
 <script setup>
-import { team } from '@/features/team/team.data.js'
 import Eyebrow from '@/shared/ui/Eyebrow.vue'
 import BaseButton from '@/shared/ui/BaseButton.vue'
+import { content } from '@/shared/composables/useContent.js'
+
+const team = content.team
 </script>
 
 <template>

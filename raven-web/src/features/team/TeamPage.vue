@@ -2,7 +2,9 @@
 import SocialLink from '@/shared/ui/SocialLink.vue'
 import PageHero from '@/shared/ui/PageHero.vue'
 import CtaBand from '@/shared/sections/CtaBand.vue'
-import { team } from '@/features/team/team.data.js'
+import { content } from '@/shared/composables/useContent.js'
+
+const team = content.team
 
 const tint = ['bg-brand/10', 'bg-soft', 'bg-sky/30', 'bg-brand/15']
 </script>

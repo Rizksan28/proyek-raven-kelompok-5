@@ -20,6 +20,6 @@ import BaseWordmark from '@/shared/ui/BaseWordmark.vue'
         <li><a :href="site.github" target="_blank" rel="noopener" class="hover:text-white">GitHub</a></li>
       </ul>
     </div>
-    <p class="border-t border-white/10 py-5 text-center text-xs text-white/50">© 2026 {{ site.name }} {{ site.descriptor }}</p>
+    <p class="border-t border-white/10 py-5 text-center text-xs text-white/50">© 2026 {{ site.name }} {{ site.descriptor }} · <RouterLink to="/admin" class="hover:text-white">Admin</RouterLink></p>
   </footer>
 </template>

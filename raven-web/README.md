@@ -41,14 +41,19 @@ raven-web/
    │  ├─ work/                 URL /work dan /work/:slug
    │  │  ├─ WorkPage.vue       daftar karya
    │  │  ├─ ProjectDetailPage.vue  detail satu proyek
-   │  │  ├─ projects.data.js   semua karya (teks, peran anggota, tautan)
+   │  │  ├─ projects.data.js   data bawaan semua karya (teks, peran anggota, tautan)
    │  │  └─ images/<slug>/     screenshot tiap proyek
    │  ├─ team/                 URL /team
    │  │  ├─ TeamPage.vue
-   │  │  ├─ team.data.js       anggota, role, specialties, LinkedIn, portfolio
+   │  │  ├─ team.data.js       data bawaan anggota, role, specialties, LinkedIn, portfolio
    │  │  └─ images/            foto anggota
    │  ├─ about/                URL /about
-   │  │  └─ AboutPage.vue
+   │  │  ├─ AboutPage.vue
+   │  │  └─ about.data.js      teks pembuka, paragraf, prinsip kerja
+   │  ├─ admin/                URL /admin (kelola konten)
+   │  │  ├─ AdminPage.vue      tab Karya, Tim, About, plus Export, Import, Reset
+   │  │  ├─ admin.ui.js        kelas form dan helper teks dua bahasa
+   │  │  └─ components/        ProjectsAdmin, ProjectForm, TeamAdmin, MemberForm, AboutAdmin, BiField, ImageField, RepeatList
    │  └─ contact/              URL /contact
    │     └─ ContactPage.vue
    │
@@ -56,12 +61,31 @@ raven-web/
       ├─ layout/               AppNavbar, AppFooter, ScrollProgress
       ├─ ui/                   BaseButton, BaseWordmark (logo teks), Eyebrow (label bergaris), PageHero, LangSwitch (tombol ID/EN), SocialLink (link berikon), LearnToggle (tombol Mode Belajar), LearnTooltip (tooltip konsep)
       ├─ sections/             CtaBand, ProcessSteps
-      ├─ composables/          useLang (bahasa ID/EN), useLenis (smooth scroll), useReveal (animasi muncul), useParallax (efek geser), useLearn (state Mode Belajar)
+      ├─ composables/          useLang (bahasa ID/EN), useLenis (smooth scroll), useReveal (animasi muncul), useParallax (efek geser), useLearn (state Mode Belajar), useContent (store karya, tim, About yang bisa diubah dari admin)
       └─ data/                 site.data.js (nama, tagline, email, menu), learn.data.js (isi tooltip Mode Belajar)
 ```
 
 ## Mode Belajar
 Tombol "Mode Belajar" di navbar menyalakan garis putus pada setiap komponen. Arahkan kursor (atau fokus dengan keyboard) ke komponen untuk melihat tooltip berisi nama file, konsep UI Lanjut yang dipakai (props, slot, v-for, computed, v-model, dan seterusnya), serta penjelasan singkat dalam dua bahasa. Pilihan tersimpan di browser.
+
+## Modul admin
+
+Halaman `/admin` dibuka dari link "Admin" di footer. Ada tiga tab:
+
+| Tab | Bisa apa |
+|---|---|
+| Karya | Tambah, edit, hapus, dan urutkan karya. Form mencakup info utama, cover, ringkasan, masalah, fitur, kontribusi anggota, dan screenshot. |
+| Tim | Tambah, edit, hapus, dan urutkan anggota. Ganti nama anggota ikut memperbarui kontribusinya di setiap karya, hapus anggota ikut menghapus kontribusinya. |
+| About | Ubah teks pembuka, judul bagian, paragraf, dan prinsip kerja. |
+
+Cara kerja datanya:
+
+1. Data bawaan ada di `projects.data.js`, `team.data.js`, dan `about.data.js`.
+2. `shared/composables/useContent.js` memuat data itu ke satu store reaktif. Semua halaman publik membaca dari store ini, jadi hasil edit langsung terlihat.
+3. Perubahan disimpan di localStorage browser (key `raven-content`). Web ini tidak punya backend, jadi perubahan hanya ada di browser yang dipakai untuk mengedit.
+4. Supaya perubahan terlihat oleh semua pengunjung, klik **Export JSON**, salin isinya ke file data, lalu deploy ulang. **Import JSON** memuat file hasil export, **Reset** kembali ke data bawaan.
+
+Gambar bisa diisi URL atau diunggah (maksimal 400 KB per gambar, disimpan sebagai data URL). Hapus memakai konfirmasi di tempat, dan karya serta anggota terakhir tidak bisa dihapus supaya halaman tidak kosong.
 
 ## Cari berdasarkan halaman
 
@@ -72,14 +96,17 @@ Tombol "Mode Belajar" di navbar menyalakan garis putus pada setiap komponen. Ara
 | Karya | `/work` | `features/work/` | `projects.data.js` |
 | Detail karya | `/work/:slug` | `features/work/ProjectDetailPage.vue` | `projects.data.js` |
 | Tim | `/team` | `features/team/` | `team.data.js` |
-| Tentang | `/about` | `features/about/` | langsung di `AboutPage.vue` |
+| Tentang | `/about` | `features/about/` | `about.data.js` |
 | Kontak | `/contact` | `features/contact/` | `shared/data/site.data.js` |
+| Admin | `/admin` | `features/admin/` | mengubah data karya, tim, dan About |
 
 ## Cara menemukan sesuatu
 
 | Yang dicari | Buka |
 |---|---|
 | Teks atau konten | file `*.data.js` di folder fiturnya |
+| Store konten yang bisa diubah dari admin (simpan, hapus, export, import, reset) | `shared/composables/useContent.js` |
+| Form admin (karya, anggota, About) | `features/admin/components/` |
 | Pembagian peran anggota per proyek ("Siapa mengerjakan apa") | `features/work/projects.data.js` (array `contributions`) |
 | Tautan kode GitHub proyek | `features/work/projects.data.js` (field `repoUrl`; `liveUrl` boleh kosong) |
 | Role, specialties, LinkedIn, dan link portfolio anggota | `features/team/team.data.js` (array `links`) |

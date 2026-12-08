@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { findProject } from '@/features/work/projects.data.js'
+import { findProject } from '@/shared/composables/useContent.js'
 import { watch } from 'vue'
 import { scrollTopNow } from '@/shared/composables/useLenis.js'
 import { lang, t, L } from '@/shared/composables/useLang.js'
@@ -19,6 +19,8 @@ const routes = [
   { path: '/team', name: 'team', component: () => import('@/features/team/TeamPage.vue'), meta: { title: 'Team' } },
   { path: '/about', name: 'about', component: () => import('@/features/about/AboutPage.vue'), meta: { title: 'About' } },
   { path: '/contact', name: 'contact', component: () => import('@/features/contact/ContactPage.vue'), meta: { title: 'Contact' } },
+  // Tidak ada di navbar. Dibuka lewat link kecil di footer atau langsung dari URL.
+  { path: '/admin', name: 'admin', component: () => import('@/features/admin/AdminPage.vue'), meta: { title: 'Admin' } },
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ]
 

@@ -1,8 +1,9 @@
 <script setup>
 import PageHero from '@/shared/ui/PageHero.vue'
 import CtaBand from '@/shared/sections/CtaBand.vue'
-import { projects } from '@/features/work/projects.data.js'
-import { team } from '@/features/team/team.data.js'
+import { content } from '@/shared/composables/useContent.js'
+
+const { projects, team } = content
 
 const photo = (name) => team.find((m) => m.name === name)?.photo
 </script>

@@ -1,4 +1,5 @@
-// Karya Raven. Satu objek = satu kartu di /work dan satu halaman detail di /work/<slug>.
+// Karya Raven (data bawaan). Satu objek = satu kartu di /work dan satu halaman detail di /work/<slug>.
+// Saat aplikasi jalan, data dibaca lewat useContent.js supaya bisa diubah dari /admin.
 // Gambar ada di src/features/work/images/<slug>.
 import { L } from '@/shared/composables/useLang.js'
 import pharviaCover from '@/features/work/images/pharvia/cover.jpg'
@@ -35,7 +36,7 @@ import pasarCover from '@/features/work/images/pasarakar/cover.jpg'
 import pharviaAward from '@/features/work/images/pharvia-award.jpg'
 import amaninRise from '@/features/work/images/amanin-rise-presentation.png'
 
-export const projects = [
+export const defaultProjects = [
   {
     slug: 'pharvia',
     name: 'PHARVIA',
@@ -339,5 +340,3 @@ export const projects = [
     note: '',
   },
 ]
-
-export const findProject = (slug) => projects.find((p) => p.slug === slug)

@@ -5,9 +5,10 @@ import PageHero from '@/shared/ui/PageHero.vue'
 import Eyebrow from '@/shared/ui/Eyebrow.vue'
 import BaseButton from '@/shared/ui/BaseButton.vue'
 import CtaBand from '@/shared/sections/CtaBand.vue'
-import { projects, findProject } from '@/features/work/projects.data.js'
+import { content, findProject } from '@/shared/composables/useContent.js'
 import { t, L } from '@/shared/composables/useLang.js'
-import { team } from '@/features/team/team.data.js'
+
+const { projects, team } = content
 
 const route = useRoute()
 // Slug dikunci saat halaman dibuat, supaya isi tidak berganti di tengah transisi keluar.

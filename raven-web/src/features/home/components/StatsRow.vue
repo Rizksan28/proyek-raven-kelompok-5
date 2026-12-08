@@ -1,10 +1,12 @@
 <script setup>
 import { services } from '@/features/services/services.data.js'
-import { projects } from '@/features/work/projects.data.js'
+import { content } from '@/shared/composables/useContent.js'
 import { L } from '@/shared/composables/useLang.js'
 
+const { projects, team } = content
+
 const stats = [
-  { value: '4', label: L('Spesialis dalam satu tim', 'Specialists in one team') },
+  { value: String(team.length), label: L('Spesialis dalam satu tim', 'Specialists in one team') },
   { value: String(services.length), label: L('Layanan inti', 'Core services') },
   { value: String(projects.filter((p) => p.type.en === 'Product concept').length), label: L('Konsep produk', 'Product concepts') },
 ]
