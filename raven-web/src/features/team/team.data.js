@@ -48,7 +48,9 @@ export const team = [
     position: 'CFO',
     role: 'Quality Assurance & Front-end Developer',
     photo: raka,
-    links: [],
+    links: [
+      { type: 'linkedin', url: 'https://www.linkedin.com/in/raka-rahmatullah-firdaus-8b48ba385/' },
+    ],
     focus: L('Mengubah desain menjadi antarmuka yang rapi dan memastikan semuanya teruji.', 'Turning designs into clean interfaces and making sure everything is tested.'),
   },
 ]
