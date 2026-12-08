@@ -6,7 +6,7 @@
 
 <a href="https://raven-incorporate.vercel.app"><img src="https://img.shields.io/badge/LIVE-raven--incorporate.vercel.app-0a2fd0?style=for-the-badge&labelColor=0a0a0f" alt="Situs live" /></a>
 <a href="https://vassellenhaatthayya.atlassian.net/jira/software/projects/RVN/boards/3/backlog"><img src="https://img.shields.io/badge/BOARD-JIRA_RVN-0a0a0f?style=for-the-badge&logo=jira&logoColor=8fa3ff" alt="Jira board RVN" /></a>
-<img src="https://img.shields.io/badge/PERIODE-5--26_NOV_2026-0a0a0f?style=for-the-badge" alt="Periode 5 sampai 26 November 2026" />
+<img src="https://img.shields.io/badge/PERIODE-5_NOV_sampai_16_DES_2026-0a0a0f?style=for-the-badge" alt="Periode 5 November sampai 16 Desember 2026" />
 
 <br/>
 
