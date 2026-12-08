@@ -1,8 +1,9 @@
 <script setup>
-import { reactive } from 'vue'
+import { reactive, ref } from 'vue'
 import Eyebrow from '@/shared/ui/Eyebrow.vue'
 import { site } from '@/shared/data/site.data.js'
 import { lang } from '@/shared/composables/useLang.js'
+import { enabled, db } from '@/shared/lib/supabase.js'
 
 // value tetap sama di dua bahasa, label menyesuaikan bahasa aktif.
 const types = [
@@ -14,8 +15,24 @@ const types = [
 ]
 const form = reactive({ name: '', email: '', type: types[0].value, message: '' })
 
-// Belum ada backend: form membuka aplikasi email dengan isi yang sudah terisi.
-function submit() {
+// idle | sending | sent | failed
+const state = ref('idle')
+
+// Dengan Supabase, pesan disimpan ke tabel messages dan dibaca admin di /admin.
+// Tanpa Supabase (atau kalau gagal), form membuka aplikasi email dengan isi yang sudah terisi.
+async function submit() {
+  if (!enabled) return openMail()
+  state.value = 'sending'
+  try {
+    await db.insert('messages', { name: form.name.trim(), email: form.email.trim(), type: types.find((x) => x.value === form.type).en, message: form.message.trim() })
+    state.value = 'sent'
+    Object.assign(form, { name: '', email: '', message: '' })
+  } catch {
+    state.value = 'failed'
+  }
+}
+
+function openMail() {
   const label = types.find((x) => x.value === form.type)[lang.value]
   const subject = encodeURIComponent(`Inquiry: ${label}`)
   const body = encodeURIComponent(
@@ -54,7 +71,16 @@ const field = 'mt-2 w-full rounded-lg border border-line bg-white px-4 py-3 text
       <label class="mt-5 block text-sm font-semibold">{{ $t('Ceritakan singkat', 'Tell us briefly') }}
         <textarea v-model="form.message" required rows="5" :class="field"></textarea>
       </label>
-      <button type="submit" class="mt-7 inline-flex rounded-lg bg-brand px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark">{{ $t('Kirim lewat email', 'Send by email') }} ↗</button>
+      <p v-if="state === 'sent'" class="mt-6 rounded-lg bg-white px-4 py-3 text-sm font-semibold text-brand" role="status">{{ $t('Pesan terkirim. Kami akan membalas lewat email.', 'Message sent. We will reply by email.') }}</p>
+      <p v-if="state === 'failed'" class="mt-6 rounded-lg bg-red-50 px-4 py-3 text-sm font-semibold text-red-700" role="alert">
+        {{ $t('Pesan gagal terkirim.', 'The message could not be sent.') }}
+        <button type="button" class="underline" @click="openMail">{{ $t('Kirim lewat email saja', 'Send by email instead') }}</button>
+      </p>
+      <button type="submit" :disabled="state === 'sending'" class="mt-7 inline-flex rounded-lg bg-brand px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50">
+        <template v-if="!enabled">{{ $t('Kirim lewat email', 'Send by email') }} ↗</template>
+        <template v-else-if="state === 'sending'">{{ $t('Mengirim...', 'Sending...') }}</template>
+        <template v-else>{{ $t('Kirim pesan', 'Send message') }}</template>
+      </button>
     </form>
   </section>
 </template>

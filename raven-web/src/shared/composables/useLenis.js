@@ -5,6 +5,8 @@ let lenis = null
 
 export function startLenis() {
   if (lenis) return
+  // Pengguna yang memilih kurangi animasi tetap memakai scroll bawaan browser.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   // Rasa ala lenis.dev: durasi panjang dengan easing eksponensial, jadi scroll terasa "berbobot".
   lenis = new Lenis({
     duration: 1.25,

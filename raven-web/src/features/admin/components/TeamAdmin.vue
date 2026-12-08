@@ -2,7 +2,7 @@
 // Tab Tim: daftar, urutan, tambah, edit, dan hapus anggota.
 import { ref, computed } from 'vue'
 import MemberForm from '@/features/admin/components/MemberForm.vue'
-import { content, saveMember, removeMember, move } from '@/shared/composables/useContent.js'
+import { content, status, saveMember, removeMember, move } from '@/shared/composables/useContent.js'
 import { btn } from '@/features/admin/admin.ui.js'
 
 const emit = defineEmits(['notify'])
@@ -14,15 +14,16 @@ const current = computed(() => content.team.find((m) => m.name === editing.value
 const names = computed(() => content.team.map((m) => m.name))
 const usedIn = (name) => content.projects.filter((p) => p.contributions.some((c) => c.member === name)).length
 
-function onSave(data) {
-  const ok = saveMember(data, editing.value === 'new' ? null : editing.value)
-  emit('notify', ok ? { id: `${data.name} tersimpan.`, en: `${data.name} saved.` } : 'storage')
+async function onSave(data) {
+  const ok = await saveMember(data, editing.value === 'new' ? null : editing.value)
+  emit('notify', ok ? { id: `${data.name} tersimpan.`, en: `${data.name} saved.` } : status.error)
   editing.value = null
 }
-function onRemove(m) {
-  const ok = removeMember(m.name)
+const reorder = async (i, dir) => { if (!(await move(content.team, i, dir)) && status.error) emit('notify', status.error) }
+async function onRemove(m) {
   confirmName.value = null
-  emit('notify', ok ? { id: `${m.name} dihapus.`, en: `${m.name} deleted.` } : 'storage')
+  const ok = await removeMember(m.name)
+  emit('notify', ok ? { id: `${m.name} dihapus.`, en: `${m.name} deleted.` } : status.error)
 }
 </script>
 
@@ -50,8 +51,8 @@ function onRemove(m) {
           <button type="button" :class="btn.ghost" class="!py-1.5" @click="confirmName = null">{{ $t('Batal', 'Cancel') }}</button>
         </div>
         <div v-else class="flex flex-wrap items-center gap-1.5">
-          <button type="button" :class="btn.icon" :disabled="i === 0" :aria-label="$t('Naikkan', 'Move up')" @click="move(content.team, i, -1)">↑</button>
-          <button type="button" :class="btn.icon" :disabled="i === content.team.length - 1" :aria-label="$t('Turunkan', 'Move down')" @click="move(content.team, i, 1)">↓</button>
+          <button type="button" :class="btn.icon" :disabled="i === 0" :aria-label="$t('Naikkan', 'Move up')" @click="reorder(i, -1)">↑</button>
+          <button type="button" :class="btn.icon" :disabled="i === content.team.length - 1" :aria-label="$t('Turunkan', 'Move down')" @click="reorder(i, 1)">↓</button>
           <button type="button" :class="btn.ghost" class="!py-1.5" @click="editing = m.name">Edit</button>
           <button type="button" :class="btn.danger" class="!py-1.5" :disabled="content.team.length === 1" @click="confirmName = m.name">{{ $t('Hapus', 'Delete') }}</button>
         </div>

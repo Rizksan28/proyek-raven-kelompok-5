@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { findProject } from '@/shared/composables/useContent.js'
+import { findProject, ready } from '@/shared/composables/useContent.js'
 import { watch } from 'vue'
 import { scrollTopNow } from '@/shared/composables/useLenis.js'
 import { lang, t, L } from '@/shared/composables/useLang.js'
@@ -29,6 +29,10 @@ const router = createRouter({
   routes,
   scrollBehavior: () => ({ top: 0 }),
 })
+
+// Tunggu konten dari Supabase (kalau aktif) sebelum halaman pertama tampil,
+// supaya karya baru dari admin bisa dibuka langsung lewat /work/<slug>.
+router.beforeEach(async () => { await ready })
 
 const setTitle = (route) => {
   // Halaman detail proyek mengatur judulnya sendiri.

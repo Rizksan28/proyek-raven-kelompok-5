@@ -11,6 +11,8 @@ npm run dev      # http://localhost:5173
 npm run build    # hasil di dist/
 ```
 
+Supabase opsional. Salin `.env.example` menjadi `.env.local`, lalu isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_KEY` (publishable key). Kalau dikosongkan, web tetap jalan dengan data bawaan dan admin menyimpan ke localStorage.
+
 ## Prinsip folder
 
 Folder disusun **per fitur**. Semua yang dipakai satu halaman (halaman, komponen khususnya, teks/konten, dan gambar) ada dalam satu folder di `src/features/`. Yang dipakai banyak halaman ada di `src/shared/`. Import memakai alias `@` yang menunjuk ke `src`, contoh: `@/shared/ui/BaseButton.vue`.
@@ -21,6 +23,8 @@ Folder disusun **per fitur**. Semua yang dipakai satu halaman (halaman, komponen
 raven-web/
 ├─ index.html                  cangkang Vite: judul tab, favicon, satu elemen root
 ├─ vercel.json                 setting deploy (SPA rewrite)
+├─ .env.example                contoh env Supabase (isi di .env.local, jangan di-commit)
+├─ supabase/schema.sql         tabel, Row Level Security, dan bucket gambar untuk Supabase
 ├─ vite.config.js              plugin Vue dan Tailwind, alias "@" ke src
 ├─ public/                     favicon dan ikon (disajikan apa adanya)
 └─ src/
@@ -53,7 +57,7 @@ raven-web/
    │  ├─ admin/                URL /admin (kelola konten)
    │  │  ├─ AdminPage.vue      tab Karya, Tim, About, plus Export, Import, Reset
    │  │  ├─ admin.ui.js        kelas form dan helper teks dua bahasa
-   │  │  └─ components/        ProjectsAdmin, ProjectForm, TeamAdmin, MemberForm, AboutAdmin, BiField, ImageField, RepeatList
+   │  │  └─ components/        AdminLogin, ProjectsAdmin, ProjectForm, TeamAdmin, MemberForm, AboutAdmin, MessagesAdmin, BiField, ImageField, RepeatList
    │  └─ contact/              URL /contact
    │     └─ ContactPage.vue
    │
@@ -61,6 +65,7 @@ raven-web/
       ├─ layout/               AppNavbar, AppFooter, ScrollProgress
       ├─ ui/                   BaseButton, BaseWordmark (logo teks), Eyebrow (label bergaris), PageHero, LangSwitch (tombol ID/EN), SocialLink (link berikon), LearnToggle (tombol Mode Belajar), LearnTooltip (tooltip konsep)
       ├─ sections/             CtaBand, ProcessSteps
+      ├─ lib/                  supabase.js (klien Auth, database, dan Storage berbasis fetch)
       ├─ composables/          useLang (bahasa ID/EN), useLenis (smooth scroll), useReveal (animasi muncul), useParallax (efek geser), useLearn (state Mode Belajar), useContent (store karya, tim, About yang bisa diubah dari admin)
       └─ data/                 site.data.js (nama, tagline, email, menu), learn.data.js (isi tooltip Mode Belajar)
 ```
@@ -70,22 +75,47 @@ Tombol "Mode Belajar" di navbar menyalakan garis putus pada setiap komponen. Ara
 
 ## Modul admin
 
-Halaman `/admin` dibuka dari link "Admin" di footer. Ada tiga tab:
+Halaman `/admin` dibuka dari link "Admin" di footer. Ada empat tab:
 
 | Tab | Bisa apa |
 |---|---|
 | Karya | Tambah, edit, hapus, dan urutkan karya. Form mencakup info utama, cover, ringkasan, masalah, fitur, kontribusi anggota, dan screenshot. |
 | Tim | Tambah, edit, hapus, dan urutkan anggota. Ganti nama anggota ikut memperbarui kontribusinya di setiap karya, hapus anggota ikut menghapus kontribusinya. |
 | About | Ubah teks pembuka, judul bagian, paragraf, dan prinsip kerja. |
+| Pesan | Baca dan hapus pesan dari form Contact. Hanya muncul kalau Supabase aktif. |
 
 Cara kerja datanya:
 
 1. Data bawaan ada di `projects.data.js`, `team.data.js`, dan `about.data.js`.
 2. `shared/composables/useContent.js` memuat data itu ke satu store reaktif. Semua halaman publik membaca dari store ini, jadi hasil edit langsung terlihat.
-3. Perubahan disimpan di localStorage browser (key `raven-content`). Web ini tidak punya backend, jadi perubahan hanya ada di browser yang dipakai untuk mengedit.
-4. Supaya perubahan terlihat oleh semua pengunjung, klik **Export JSON**, salin isinya ke file data, lalu deploy ulang. **Import JSON** memuat file hasil export, **Reset** kembali ke data bawaan.
+3. Ke mana perubahan disimpan tergantung env:
 
-Gambar bisa diisi URL atau diunggah (maksimal 400 KB per gambar, disimpan sebagai data URL). Hapus memakai konfirmasi di tempat, dan karya serta anggota terakhir tidak bisa dihapus supaya halaman tidak kosong.
+| Mode | Kapan | Simpan ke | Login | Gambar |
+|---|---|---|---|---|
+| Supabase | `VITE_SUPABASE_URL` dan `VITE_SUPABASE_KEY` terisi | Tabel `site_content` (satu baris JSON), terlihat semua pengunjung | Wajib, akun admin Supabase | Bucket Storage `raven-images`, maksimal 2 MB |
+| Lokal | Env kosong | localStorage browser yang dipakai mengedit | Tidak ada | Data URL, maksimal 400 KB |
+
+**Export JSON** menyimpan salinan konten, **Import JSON** memuatnya kembali, dan **Reset** mengembalikan data bawaan (dengan Supabase, data bawaan ditulis ke database). Hapus memakai konfirmasi di tempat, dan karya serta anggota terakhir tidak bisa dihapus supaya halaman tidak kosong.
+
+## Supabase
+
+Project: `raven-incorporate` (region Singapura). Skema lengkap ada di `supabase/schema.sql` dan aman dijalankan ulang.
+
+| Bagian | Isi | Akses |
+|---|---|---|
+| `site_content` | Konten karya, tim, dan About | Semua orang membaca, hanya admin yang menyimpan |
+| `messages` | Pesan dari form Contact | Pengunjung mengirim, hanya admin yang membaca dan menghapus |
+| `admins` | Daftar user yang boleh mengubah data | Dicek lewat fungsi `is_admin()` di setiap policy |
+| Storage `raven-images` | Gambar dari halaman admin | Publik dibaca, hanya admin yang mengunggah |
+
+Semua tabel memakai Row Level Security. Klien di `shared/lib/supabase.js` memanggil REST API Supabase (Auth, database, Storage) dengan `fetch`, tanpa library tambahan. Router menunggu konten termuat (paling lama 4 detik) sebelum halaman pertama tampil, supaya karya baru bisa dibuka langsung lewat `/work/<slug>`.
+
+Menambah admin:
+
+1. Buat user di Supabase: Authentication, Users, Add user (isi email dan password).
+2. Jalankan di SQL Editor: `insert into public.admins (user_id) select id from auth.users where email = 'email-admin';`
+
+Env untuk deploy diisi di Vercel (Project Settings, Environment Variables) dengan nama yang sama seperti `.env.example`, lalu deploy ulang.
 
 ## Cari berdasarkan halaman
 
@@ -97,7 +127,7 @@ Gambar bisa diisi URL atau diunggah (maksimal 400 KB per gambar, disimpan sebaga
 | Detail karya | `/work/:slug` | `features/work/ProjectDetailPage.vue` | `projects.data.js` |
 | Tim | `/team` | `features/team/` | `team.data.js` |
 | Tentang | `/about` | `features/about/` | `about.data.js` |
-| Kontak | `/contact` | `features/contact/` | `shared/data/site.data.js` |
+| Kontak | `/contact` | `features/contact/` | `shared/data/site.data.js` (pesan masuk ke tabel `messages` kalau Supabase aktif) |
 | Admin | `/admin` | `features/admin/` | mengubah data karya, tim, dan About |
 
 ## Cara menemukan sesuatu
@@ -106,6 +136,8 @@ Gambar bisa diisi URL atau diunggah (maksimal 400 KB per gambar, disimpan sebaga
 |---|---|
 | Teks atau konten | file `*.data.js` di folder fiturnya |
 | Store konten yang bisa diubah dari admin (simpan, hapus, export, import, reset) | `shared/composables/useContent.js` |
+| Koneksi Supabase (login, database, upload gambar) | `shared/lib/supabase.js` |
+| Tabel, policy, dan bucket Supabase | `supabase/schema.sql` |
 | Form admin (karya, anggota, About) | `features/admin/components/` |
 | Pembagian peran anggota per proyek ("Siapa mengerjakan apa") | `features/work/projects.data.js` (array `contributions`) |
 | Tautan kode GitHub proyek | `features/work/projects.data.js` (field `repoUrl`; `liveUrl` boleh kosong) |
@@ -120,6 +152,16 @@ Gambar bisa diisi URL atau diunggah (maksimal 400 KB per gambar, disimpan sebaga
 | Daftar URL | `router/index.js` |
 | Screenshot proyek | `features/work/images/<slug>/` |
 | Foto anggota | `features/team/images/` |
+
+## Aksesibilitas dan responsif
+
+| Aspek | Penerapan |
+|---|---|
+| Keyboard | Skip link "Lewati ke konten" di `App.vue`, outline fokus global di `styles/main.css` (putih di atas latar biru), roda karya bisa digerakkan dengan panah |
+| Pembaca layar | `alt` di semua gambar, label di semua field form, `aria-expanded` pada menu, `role="tab"` di admin, atribut `lang` ikut pilihan bahasa |
+| Kontras | Teks utama lolos WCAG AA (rasio minimal 4.5:1) |
+| Gerak | Lenis, parallax, dan putaran otomatis roda karya mati saat `prefers-reduced-motion` aktif |
+| Responsif | Tanpa scroll horizontal di 375, 768, 1024, dan 1280 px. Menu lengkap muncul mulai 1024 px, di bawahnya memakai menu hamburger |
 
 ## Bahasa (ID/EN)
 

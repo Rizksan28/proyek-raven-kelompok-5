@@ -2,7 +2,7 @@
 // Tab Karya: daftar, urutan, tambah, edit, dan hapus karya.
 import { ref, computed } from 'vue'
 import ProjectForm from '@/features/admin/components/ProjectForm.vue'
-import { content, saveProject, removeProject, move } from '@/shared/composables/useContent.js'
+import { content, status, saveProject, removeProject, move } from '@/shared/composables/useContent.js'
 import { btn } from '@/features/admin/admin.ui.js'
 import { t } from '@/shared/composables/useLang.js'
 
@@ -15,16 +15,17 @@ const current = computed(() => content.projects.find((p) => p.slug === editing.v
 const slugs = computed(() => content.projects.map((p) => p.slug))
 const members = computed(() => content.team.map((m) => m.name))
 
-function onSave(data) {
-  const ok = saveProject(data, editing.value === 'new' ? null : editing.value)
-  emit('notify', ok ? { id: `${data.name} tersimpan.`, en: `${data.name} saved.` } : 'storage')
+async function onSave(data) {
+  const ok = await saveProject(data, editing.value === 'new' ? null : editing.value)
+  emit('notify', ok ? { id: `${data.name} tersimpan.`, en: `${data.name} saved.` } : status.error)
   editing.value = null
 }
-function onRemove(p) {
-  const ok = removeProject(p.slug)
+async function onRemove(p) {
   confirmSlug.value = null
-  emit('notify', ok ? { id: `${p.name} dihapus.`, en: `${p.name} deleted.` } : 'storage')
+  const ok = await removeProject(p.slug)
+  emit('notify', ok ? { id: `${p.name} dihapus.`, en: `${p.name} deleted.` } : status.error)
 }
+const reorder = async (i, dir) => { if (!(await move(content.projects, i, dir)) && status.error) emit('notify', status.error) }
 </script>
 
 <template>
@@ -53,8 +54,8 @@ function onRemove(p) {
           <button type="button" :class="btn.ghost" class="!py-1.5" @click="confirmSlug = null">{{ $t('Batal', 'Cancel') }}</button>
         </div>
         <div v-else class="flex flex-wrap items-center gap-1.5">
-          <button type="button" :class="btn.icon" :disabled="i === 0" :aria-label="$t('Naikkan', 'Move up')" @click="move(content.projects, i, -1)">↑</button>
-          <button type="button" :class="btn.icon" :disabled="i === content.projects.length - 1" :aria-label="$t('Turunkan', 'Move down')" @click="move(content.projects, i, 1)">↓</button>
+          <button type="button" :class="btn.icon" :disabled="i === 0" :aria-label="$t('Naikkan', 'Move up')" @click="reorder(i, -1)">↑</button>
+          <button type="button" :class="btn.icon" :disabled="i === content.projects.length - 1" :aria-label="$t('Turunkan', 'Move down')" @click="reorder(i, 1)">↓</button>
           <RouterLink :to="`/work/${p.slug}`" :class="btn.ghost" class="!py-1.5">{{ $t('Lihat', 'View') }}</RouterLink>
           <button type="button" :class="btn.ghost" class="!py-1.5" @click="editing = p.slug">Edit</button>
           <!-- Roda karya di beranda butuh minimal satu karya. -->

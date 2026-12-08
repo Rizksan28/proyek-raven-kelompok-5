@@ -3,15 +3,15 @@
 import { reactive } from 'vue'
 import BiField from '@/features/admin/components/BiField.vue'
 import RepeatList from '@/features/admin/components/RepeatList.vue'
-import { content, saveAbout } from '@/shared/composables/useContent.js'
+import { content, status, saveAbout } from '@/shared/composables/useContent.js'
 import { btn, copy, bi } from '@/features/admin/admin.ui.js'
 
 const emit = defineEmits(['notify'])
 const draft = reactive(copy(content.about))
 
-function submit() {
-  const ok = saveAbout({ ...copy(draft), paragraphs: draft.paragraphs.filter((p) => bi(p).id.trim() || bi(p).en.trim()) })
-  emit('notify', ok ? { id: 'Halaman About tersimpan.', en: 'About page saved.' } : 'storage')
+async function submit() {
+  const ok = await saveAbout({ ...copy(draft), paragraphs: draft.paragraphs.filter((p) => bi(p).id.trim() || bi(p).en.trim()) })
+  emit('notify', ok ? { id: 'Halaman About tersimpan.', en: 'About page saved.' } : status.error)
 }
 const undo = () => Object.assign(draft, copy(content.about))
 </script>
@@ -37,7 +37,7 @@ const undo = () => Object.assign(draft, copy(content.about))
     </RepeatList>
 
     <div class="flex flex-wrap gap-3 border-t border-line pt-6">
-      <button type="submit" :class="btn.primary">{{ $t('Simpan', 'Save') }}</button>
+      <button type="submit" :class="btn.primary" :disabled="status.saving">{{ status.saving ? $t('Menyimpan...', 'Saving...') : $t('Simpan', 'Save') }}</button>
       <button type="button" :class="btn.ghost" @click="undo">{{ $t('Batalkan perubahan', 'Discard changes') }}</button>
     </div>
   </form>

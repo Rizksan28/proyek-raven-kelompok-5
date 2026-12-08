@@ -59,7 +59,9 @@ npm run dev      # http://localhost:5173
 npm run build    # hasil di raven-web/dist
 ```
 
-Kalau gambar tampil kosong atau rusak, jalankan `git lfs pull` sekali lagi. Peta folder dan cara menemukan fitur ada di [`raven-web/README.md`](raven-web/README.md). Tombol "Mode Belajar" di navbar menampilkan tooltip konsep UI Lanjut di setiap komponen. Halaman `/admin` (link kecil di footer) dipakai untuk menambah, mengubah, menghapus, dan mengurutkan karya, anggota tim, dan isi About tanpa menyentuh kode. Deploy dilakukan dari folder `raven-web` dengan `npx vercel --prod`.
+Untuk menyambungkan Supabase, salin `raven-web/.env.example` menjadi `raven-web/.env.local` lalu isi URL dan publishable key project. Tanpa env itu web tetap jalan dengan data bawaan.
+
+Kalau gambar tampil kosong atau rusak, jalankan `git lfs pull` sekali lagi. Peta folder dan cara menemukan fitur ada di [`raven-web/README.md`](raven-web/README.md). Tombol "Mode Belajar" di navbar menampilkan tooltip konsep UI Lanjut di setiap komponen. Halaman `/admin` (link kecil di footer, wajib login) dipakai untuk menambah, mengubah, menghapus, dan mengurutkan karya, anggota tim, dan isi About tanpa menyentuh kode, serta membaca pesan dari form Contact. Data disimpan di Supabase. Deploy dilakukan dari folder `raven-web` dengan `npx vercel --prod`.
 
 ### Aturan branch
 
@@ -113,7 +115,8 @@ Setiap requirement punya kriteria penerimaan yang bisa diperiksa saat review.
 | FR-03 | Pengunjung dapat melihat profil setiap anggota. | Setiap anggota punya nama, kompetensi, dan ringkasan profil. |
 | FR-04 | Pengunjung dapat melihat layanan Raven dan menghubungi tim. | Layanan tampil lengkap dan form kontak berfungsi. |
 | FR-05 | Pengunjung dapat memahami latar belakang dan tujuan tim di About. | Halaman memuat profil perusahaan dan prinsip kerja. |
-| FR-06 | Admin dapat mengelola karya, anggota tim, dan isi About lewat halaman `/admin`. | Tambah, ubah, hapus, dan urutkan langsung tampil di Work, detail karya, Team, dan About, tetap ada setelah refresh, serta bisa di-export, di-import, dan di-reset. |
+| FR-06 | Admin dapat mengelola karya, anggota tim, dan isi About lewat halaman `/admin`. | Hanya admin yang login bisa mengubah data. Tambah, ubah, hapus, dan urutkan tersimpan di Supabase, langsung tampil di Work, detail karya, Team, dan About untuk semua pengunjung, serta bisa di-export, di-import, dan di-reset. |
+| FR-07 | Pengunjung dapat mengirim pesan lewat form Contact dan admin dapat membacanya. | Pesan tersimpan di tabel `messages`, tampil di tab Pesan pada `/admin`, dan bisa dihapus admin. Kalau gagal, form menawarkan kirim lewat email. |
 
 **Non-functional**
 

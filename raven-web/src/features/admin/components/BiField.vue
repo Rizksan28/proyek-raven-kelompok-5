@@ -20,6 +20,7 @@ const set = (lang, text) => { model.value = { ...value.value, [lang]: text } }
           :is="multiline ? 'textarea' : 'input'"
           :value="value[lang]" :rows="multiline ? 3 : undefined" :required="required && lang === 'id'"
           :class="input" class="pl-10"
+          :aria-label="`${label || $t('Teks', 'Text')} (${lang.toUpperCase()})`"
           @input="set(lang, $event.target.value)"
         />
       </label>
