@@ -44,4 +44,17 @@ router.afterEach((to) => {
 })
 watch(lang, () => setTitle(router.currentRoute.value))
 
+// Setelah deploy baru, file halaman versi lama sudah tidak ada di server. Tab yang masih terbuka
+// gagal memuat halaman berikutnya, jadi muat ulang sekali ke URL tujuan supaya memakai versi terbaru.
+const RELOAD_KEY = 'raven-chunk-reload'
+router.onError((error, to) => {
+  const stale = /dynamically imported module|Importing a module script failed|module script/i.test(error?.message ?? '')
+  let tried = false
+  try { tried = sessionStorage.getItem(RELOAD_KEY) === to.fullPath } catch { /* abaikan */ }
+  if (!stale || tried) return
+  try { sessionStorage.setItem(RELOAD_KEY, to.fullPath) } catch { /* abaikan */ }
+  window.location.assign(to.fullPath)
+})
+router.afterEach(() => { try { sessionStorage.removeItem(RELOAD_KEY) } catch { /* abaikan */ } })
+
 export default router
