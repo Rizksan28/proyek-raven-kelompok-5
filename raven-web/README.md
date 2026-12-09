@@ -143,7 +143,7 @@ Env untuk deploy diisi di Vercel (Project Settings, Environment Variables) denga
 | Tautan kode GitHub proyek | `features/work/projects.data.js` (field `repoUrl`; `liveUrl` boleh kosong) |
 | Role, specialties, LinkedIn, dan link portfolio anggota | `features/team/team.data.js` (array `links`) |
 | Roda karya melingkar di Home | `features/home/components/ProjectsArc.vue` |
-| Menu navigasi, nama, email | `shared/data/site.data.js` |
+| Menu navigasi, nama, email kontak (raven@gmail.com) | `shared/data/site.data.js` |
 | Tombol, label, logo teks | `shared/ui/` |
 | Navbar dan footer | `shared/layout/` |
 | Ganti bahasa ID/EN | `shared/composables/useLang.js` dan `shared/ui/LangSwitch.vue` |

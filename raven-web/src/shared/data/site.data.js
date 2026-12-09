@@ -9,7 +9,7 @@ export const site = {
     'Websites, platforms, and UI/UX design for companies. Built by one team, from analysis to launch.',
   ),
   location: 'Jakarta, Indonesia',
-  email: 'hello@raven.example', // TODO: ganti dengan email resmi agency
+  email: 'raven@gmail.com', // email resmi agency
   github: 'https://github.com/Rizksan28/proyek-raven-kelompok-5',
 }
 
