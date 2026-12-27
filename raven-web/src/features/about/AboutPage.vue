@@ -5,6 +5,7 @@ import PageHero from '@/shared/ui/PageHero.vue'
 import Eyebrow from '@/shared/ui/Eyebrow.vue'
 import BaseButton from '@/shared/ui/BaseButton.vue'
 import CtaBand from '@/shared/sections/CtaBand.vue'
+import DataStatus from '@/shared/ui/DataStatus.vue'
 import { services } from '@/features/services/services.data.js'
 import { content } from '@/shared/composables/useContent.js'
 import { L } from '@/shared/composables/useLang.js'
@@ -19,6 +20,8 @@ const facts = [
 
 <template>
   <PageHero eyebrow="About Raven" :title="$t('Mengenal', 'Get to know')" accent="Raven" :text="$t(about.intro)" />
+
+  <DataStatus />
 
   <section class="container-page section grid gap-10 !pt-14 md:grid-cols-2 md:gap-20">
     <h2 v-reveal class="display text-[clamp(2rem,4vw,3.25rem)]">{{ $t(about.heading) }}</h2>

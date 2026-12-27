@@ -45,9 +45,11 @@ function replaceAll(next) {
   Object.assign(content.about, next.about)
 }
 
-// Dipakai router: halaman baru tampil setelah data termuat, paling lama 4 detik.
-const loaded = enabled
-  ? db.select('site_content', `id=eq.${ROW}&select=data,updated_at`)
+// Ambil konten dari Supabase. Gagal: error 'load' dan halaman tetap memakai data yang sudah ada.
+function load() {
+  if (!enabled) return Promise.resolve()
+  Object.assign(status, { loading: true, error: '' })
+  return db.select('site_content', `id=eq.${ROW}&select=data,updated_at`)
     .then(([row]) => {
       if (row && valid(row.data)) {
         replaceAll(row.data)
@@ -56,7 +58,13 @@ const loaded = enabled
     })
     .catch(() => { status.error = 'load' })
     .finally(() => { status.loading = false })
-  : Promise.resolve()
+}
+
+// Dipakai tombol "Coba lagi" di halaman publik.
+export const reload = load
+
+// Dipakai router: halaman baru tampil setelah data termuat, paling lama 4 detik.
+const loaded = load()
 export const ready = Promise.race([loaded, new Promise((r) => setTimeout(r, 4000))])
 
 async function persist() {

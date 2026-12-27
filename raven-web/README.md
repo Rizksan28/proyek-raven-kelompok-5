@@ -63,7 +63,7 @@ raven-web/
    │
    └─ shared/                  DIPAKAI BANYAK HALAMAN
       ├─ layout/               AppNavbar, AppFooter, ScrollProgress
-      ├─ ui/                   BaseButton, BaseWordmark (logo teks), Eyebrow (label bergaris), PageHero, LangSwitch (tombol ID/EN), SocialLink (link berikon), LearnToggle (tombol Mode Belajar), LearnTooltip (tooltip konsep)
+      ├─ ui/                   BaseButton, BaseWordmark (logo teks), Eyebrow (label bergaris), PageHero, LangSwitch (tombol ID/EN), SocialLink (link berikon), LearnToggle (tombol Mode Belajar), LearnTooltip (tooltip konsep), DataStatus (status memuat, gagal, kosong), DataStatus (status memuat, gagal, kosong)
       ├─ sections/             CtaBand, ProcessSteps
       ├─ lib/                  supabase.js (klien Auth, database, dan Storage berbasis fetch)
       ├─ composables/          useLang (bahasa ID/EN), useLenis (smooth scroll), useReveal (animasi muncul), useParallax (efek geser), useLearn (state Mode Belajar), useContent (store karya, tim, About yang bisa diubah dari admin)
@@ -116,6 +116,35 @@ Menambah admin:
 2. Jalankan di SQL Editor: `insert into public.admins (user_id) select id from auth.users where email = 'email-admin';`
 
 Env untuk deploy diisi di Vercel (Project Settings, Environment Variables) dengan nama yang sama seperti `.env.example`, lalu deploy ulang.
+
+### Status data: memuat, gagal, kosong
+
+Halaman publik Work, Team, dan About memakai komponen `shared/ui/DataStatus.vue` yang membaca `status` dari `useContent`. Tiga keadaan ditangani:
+
+| Keadaan | Penyebab | Tampilan |
+|---|---|---|
+| Memuat | Request ke `site_content` sedang berjalan | Teks "Memuat data terbaru..." (`role="status"`) |
+| Gagal | Request error, misalnya jaringan putus atau status 4xx/5xx | Pesan error (`role="alert"`) dan tombol "Coba lagi" yang memanggil `reload()` |
+| Kosong | Daftar karya atau anggota berisi nol item | Pesan "Belum ada karya yang ditampilkan." atau padanannya |
+
+Saat request gagal, halaman tetap memakai data yang sudah ada (bawaan atau hasil muat sebelumnya), jadi pengunjung tidak melihat layar kosong.
+
+## Pengujian
+
+Pengujian memakai Vitest dengan jsdom. Env Supabase dikosongkan saat tes, sehingga store berjalan di mode lokal dan tes tidak menyentuh database asli.
+
+```bash
+npm test
+```
+
+| File | Yang diuji |
+|---|---|
+| `supabase.api.test.js` | Request-response REST: URL dan header `apikey`, hasil kosong, error 401, jaringan putus, insert |
+| `useContent.test.js` | Simpan, ganti slug, hapus karya; ganti nama dan hapus anggota beserta kontribusinya; urutan; export, import, reset |
+| `useLang.test.js` | Helper `L`, `t`, dan penyimpanan bahasa |
+| `DataStatus.test.js` | Keadaan memuat, error dengan tombol coba lagi, kosong, dan normal |
+
+Hasil terakhir: 4 file, 26 tes, semua lulus.
 
 ## Cari berdasarkan halaman
 

@@ -1,6 +1,7 @@
 <script setup>
 import PageHero from '@/shared/ui/PageHero.vue'
 import CtaBand from '@/shared/sections/CtaBand.vue'
+import DataStatus from '@/shared/ui/DataStatus.vue'
 import { content } from '@/shared/composables/useContent.js'
 
 const { projects, team } = content
@@ -10,6 +11,8 @@ const photo = (name) => team.find((m) => m.name === name)?.photo
 
 <template>
   <PageHero eyebrow="Work" :title="$t('Karya', 'Selected')" :accent="$t('terpilih', 'work')" :text="$t('Konsep produk yang kami rancang dan buat prototype-nya. Klik salah satu untuk melihat detail proyeknya.', 'Product concepts we designed and prototyped. Click one to see the project details.')" />
+
+  <DataStatus :empty="projects.length === 0" empty-id="Belum ada karya yang ditampilkan." empty-en="No works to show yet." />
 
   <section data-learn="workcard" class="container-page section !pt-14">
     <div class="grid gap-x-8 gap-y-14 border-t border-line pt-12 md:grid-cols-2">

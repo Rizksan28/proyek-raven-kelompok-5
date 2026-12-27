@@ -2,6 +2,7 @@
 import SocialLink from '@/shared/ui/SocialLink.vue'
 import PageHero from '@/shared/ui/PageHero.vue'
 import CtaBand from '@/shared/sections/CtaBand.vue'
+import DataStatus from '@/shared/ui/DataStatus.vue'
 import { content } from '@/shared/composables/useContent.js'
 
 const team = content.team
@@ -11,6 +12,8 @@ const tint = ['bg-brand/10', 'bg-soft', 'bg-sky/30', 'bg-brand/15']
 
 <template>
   <PageHero eyebrow="Team" :title="$t('Tim di balik', 'The team behind')" accent="Raven" :text="$t('Empat spesialis. Masing-masing memegang satu bidang di agency, dan semuanya terlibat dari diskusi awal sampai rilis.', 'Four specialists. Each owns one area of the agency, and all of them are involved from the first discussion to launch.')" />
+
+  <DataStatus :empty="team.length === 0" empty-id="Belum ada anggota tim yang ditampilkan." empty-en="No team members to show yet." />
 
   <section data-learn="teamcard" class="container-page section !pt-14">
     <article
