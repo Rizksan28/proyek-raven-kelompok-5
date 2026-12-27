@@ -69,7 +69,7 @@ export const defaultProjects = [
       { member: 'Vassell', short: L('UI/UX prototype dan deployment', 'Prototype UI/UX and deployment'), text: L('Merancang UI/UX prototype (Scan, Point, EcoPoint) dan men-deploy prototype web ke cloud.', 'Designed the prototype UI/UX (Scan, Point, EcoPoint) and deployed the web prototype to the cloud.') },
       { member: 'Raka', short: L('Pengujian prototype dan usability', 'Prototype and usability testing'), text: L('Menguji prototype: fungsi layar utama, kesesuaian alur pengembalian, dan kejelasan tampilan di berbagai ukuran layar.', 'Tested the prototype: core screen behaviour, the return flow, and layout clarity across screen sizes.') },
     ],
-    stack: [],
+    stack: ['HTML', 'Tailwind CSS', 'JavaScript', 'Leaflet', 'Vercel'],
     layout: 'phones',
     screens: [
       { image: pharviaHome, caption: L('Beranda dan setoran aktif', 'Home and active drop-offs') },

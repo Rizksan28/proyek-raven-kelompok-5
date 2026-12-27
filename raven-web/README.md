@@ -127,7 +127,7 @@ Env untuk deploy diisi di Vercel (Project Settings, Environment Variables) denga
 | Detail karya | `/work/:slug` | `features/work/ProjectDetailPage.vue` | `projects.data.js` |
 | Tim | `/team` | `features/team/` | `team.data.js` |
 | Tentang | `/about` | `features/about/` | `about.data.js` |
-| Kontak | `/contact` | `features/contact/` | `shared/data/site.data.js` (pesan masuk ke tabel `messages` kalau Supabase aktif) |
+| Kontak | `/contact` | `features/contact/` | `shared/data/site.data.js`, LinkedIn anggota dari data tim (pesan masuk ke tabel `messages` kalau Supabase aktif) |
 | Admin | `/admin` | `features/admin/` | mengubah data karya, tim, dan About |
 
 ## Cara menemukan sesuatu

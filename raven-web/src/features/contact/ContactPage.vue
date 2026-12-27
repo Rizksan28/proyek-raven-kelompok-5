@@ -1,8 +1,10 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import Eyebrow from '@/shared/ui/Eyebrow.vue'
+import SocialLink from '@/shared/ui/SocialLink.vue'
 import { site } from '@/shared/data/site.data.js'
 import { lang } from '@/shared/composables/useLang.js'
+import { content } from '@/shared/composables/useContent.js'
 import { enabled, db } from '@/shared/lib/supabase.js'
 
 // value tetap sama di dua bahasa, label menyesuaikan bahasa aktif.
@@ -14,6 +16,12 @@ const types = [
   { value: 'other', id: 'Lainnya', en: 'Other' },
 ]
 const form = reactive({ name: '', email: '', type: types[0].value, message: '' })
+
+// LinkedIn anggota diambil dari data tim, jadi ikut berubah kalau diedit dari /admin.
+const linkedins = computed(() => content.team.flatMap((m) => {
+  const link = m.links.find((l) => l.type === 'linkedin')
+  return link ? [{ name: m.name, url: link.url }] : []
+}))
 
 // idle | sending | sent | failed
 const state = ref('idle')
@@ -55,6 +63,7 @@ const field = 'mt-2 w-full rounded-lg border border-line bg-white px-4 py-3 text
         <div><dt class="wide text-[11px] text-brand">Email</dt><dd class="mt-1"><a :href="`mailto:${site.email}`" class="font-semibold hover:text-brand">{{ site.email }}</a></dd></div>
         <div><dt class="wide text-[11px] text-brand">{{ $t('Lokasi', 'Location') }}</dt><dd class="mt-1 font-semibold">{{ site.location }}</dd></div>
         <div><dt class="wide text-[11px] text-brand">GitHub</dt><dd class="mt-1"><a :href="site.github" target="_blank" rel="noopener" class="font-semibold hover:text-brand">{{ $t('Repository proyek', 'Project repository') }}</a></dd></div>
+        <div><dt class="wide text-[11px] text-brand">LinkedIn</dt><dd class="mt-2 flex max-w-md flex-wrap gap-2"><SocialLink v-for="l in linkedins" :key="l.name" type="linkedin" :url="l.url" :label="l.name" /></dd></div>
       </dl>
     </div>
 
